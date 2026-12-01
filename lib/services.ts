@@ -71,7 +71,10 @@ export async function updateSettings(userId: string, patch: Partial<{ unit: stri
   if (patch.lengthUnit !== undefined && patch.lengthUnit !== "cm" && patch.lengthUnit !== "in") throw new Error("Length unit must be cm or in");
   const cur = await getSettings(userId);
   const next = { ...cur, ...patch, userId };
-  await db.insert(settings).values(next).onConflictDoUpdate({ target: settings.userId, set: { unit: next.unit, lengthUnit: next.lengthUnit, restSec: next.restSec, autoRest: next.autoRest, timezone: next.timezone, timezoneOverride: next.timezoneOverride } });
+  // Only the patched columns are written on conflict: two quick toggles (e.g. kg then cm) can't overwrite each other with stale reads.
+  const set = Object.fromEntries(Object.entries(patch).filter(([k, v]) => v !== undefined && ["unit", "lengthUnit", "restSec", "autoRest", "timezone", "timezoneOverride"].includes(k)));
+  const ins = db.insert(settings).values(next);
+  await (Object.keys(set).length ? ins.onConflictDoUpdate({ target: settings.userId, set }) : ins.onConflictDoNothing());
   return next;
 }
 /** Store the device's detected IANA zone if it changed (silent background sync). */
