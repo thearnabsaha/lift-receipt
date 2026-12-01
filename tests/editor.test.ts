@@ -65,3 +65,17 @@ test("typed value in later set stays manual", () => {
   r = f(r, 0, "weight", "60");
   assert.deepEqual(r.map((s) => s.weight), ["60", "60", "70"]);
 });
+
+import { cleanDecimalInput, cleanIntInput, payloadProblem } from "../lib/editor";
+test("typed-number hygiene", () => {
+  assert.equal(cleanDecimalInput("72,5"), "72.5");
+  assert.equal(cleanDecimalInput("-12.5.3kg"), "12.53");
+  assert.equal(cleanDecimalInput("1234567890"), "1234567");
+  assert.equal(cleanIntInput("8.5"), "85");
+  assert.equal(cleanIntInput("-3x"), "3");
+  const ex = (weight: number | null, reps: number | null) => [{ exerciseId: "x", name: "Bench", sets: [{ type: "normal" as const, weight: 60, reps: 5, done: true }, { type: "normal" as const, weight, reps, done: true }] }];
+  assert.equal(payloadProblem(ex(100, 5), "kg"), null);
+  assert.match(payloadProblem(ex(5000, 5), "kg")!, /Bench, set 2: weight/);
+  assert.match(payloadProblem(ex(100, 5000), "lb")!, /reps/);
+  assert.equal(payloadProblem(ex(null, null), "kg"), null);
+});

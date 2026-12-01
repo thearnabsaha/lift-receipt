@@ -23,8 +23,8 @@ const id = () => randomUUID();
 // ---------- zod shapes (shared by UI actions + MCP) ----------
 export const setSchema = z.object({
   type: z.enum(["warmup", "normal", "drop", "failure"]).default("normal"),
-  weight: z.number().nullable().default(null),
-  reps: z.number().int().nullable().default(null),
+  weight: z.number().min(0, "Weight can't be negative").max(1000, "Weight over 1000 kg looks like a typo").nullable().default(null),
+  reps: z.number().int().min(0, "Reps can't be negative").max(1000, "Reps over 1000 looks like a typo").nullable().default(null),
   rpe: z.number().min(1).max(10).nullable().optional(),
   done: z.boolean().default(true),
 });

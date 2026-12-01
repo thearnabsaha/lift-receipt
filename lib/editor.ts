@@ -176,3 +176,24 @@ export function nextTimeList(st: Pick<EditorState, "exercises" | "unit">, done: 
   });
   return out;
 }
+
+/* ---------- typed-number hygiene (pure) ---------- */
+export const WEIGHT_MAX_KG = 1000;
+export const REPS_MAX = 1000;
+/** What a weight / RPE box keeps while typing: digits and one decimal point (a comma from EU keyboards becomes "."); no minus, no letters. */
+export function cleanDecimalInput(v: string, maxLen = 7): string {
+  let t = v.replace(/,/g, ".").replace(/[^\d.]/g, "");
+  const i = t.indexOf(".");
+  if (i >= 0) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/\./g, "");
+  return t.slice(0, maxLen);
+}
+/** Reps box: whole numbers only. */
+export const cleanIntInput = (v: string, maxLen = 4) => v.replace(/\D/g, "").slice(0, maxLen);
+/** First out-of-range set in a payload (kg), as a message naming the exercise; null when everything is plausible. */
+export function payloadProblem(exs: WorkoutExercise[], unit: "kg" | "lb"): string | null {
+  for (const e of exs) for (const [i, s] of e.sets.entries()) {
+    if (s.weight != null && (s.weight < 0 || s.weight > WEIGHT_MAX_KG)) return `${e.name}, set ${i + 1}: weight should be 0–${unit === "lb" ? 2204 : WEIGHT_MAX_KG} ${unit}`;
+    if (s.reps != null && (s.reps < 0 || s.reps > REPS_MAX)) return `${e.name}, set ${i + 1}: reps should be 0–${REPS_MAX}`;
+  }
+  return null;
+}

@@ -30,6 +30,7 @@ import { queueRoutineUpdate } from "@/lib/offline";
 import { Replace } from "lucide-react";
 import { ProgressionSetting } from "@/components/progression-setting";
 import { dismissProgression, nextTimeList } from "@/lib/editor";
+import { cleanDecimalInput, cleanIntInput, payloadProblem } from "@/lib/editor";
 import { uid, toEditorExercises, setFieldWithAutofill, nextSet, reflowAuto, toPayloadExercises, fillFromPrevious, dropLoneSupersets, setLabel, fromLocalInput, undoDelete, type ESet, type EditorState, type PrevMap } from "@/lib/editor";
 export { toEditorExercises, type EditorState, type PrevMap };
 
@@ -127,6 +128,8 @@ export function WorkoutEditor({ mode, initial, exercises, prev }: { mode: Mode; 
   };
 
   const save = async () => {
+    if (saving) return; // no double submit
+    const bad = payloadProblem(toPayloadExercises(st, mode === "live"), st.unit); if (bad) return toast.error(bad);
     if (mode === "routine") {
       if (!st.name.trim()) return toast.error("Name your routine");
       setSaving(true);
@@ -239,7 +242,7 @@ export function WorkoutEditor({ mode, initial, exercises, prev }: { mode: Mode; 
           <label className="text-xs"><span className="mono-label">Start</span>
             <Input type="datetime-local" value={toLocalInput(st.startedAt)} onChange={(e) => { const iso = fromLocalInput(e.target.value); if (!iso) return; upd((s) => { const d = new Date(iso); const dur = s.endedAt ? +new Date(s.endedAt) - +new Date(s.startedAt) : 0; s.startedAt = d.toISOString(); if (s.endedAt) s.endedAt = new Date(+d + dur).toISOString(); }); }} /></label>
           <label className="text-xs"><span className="mono-label">Duration (min)</span>
-            <Input type="number" inputMode="numeric" value={st.endedAt ? Math.round((+new Date(st.endedAt) - +new Date(st.startedAt)) / 60000) : ""} onChange={(e) => upd((s) => { s.endedAt = new Date(+new Date(s.startedAt) + Number(e.target.value || 0) * 60000).toISOString(); })} /></label>
+            <Input type="number" inputMode="numeric" min={0} max={1440} value={st.endedAt ? Math.round((+new Date(st.endedAt) - +new Date(st.startedAt)) / 60000) : ""} onChange={(e) => { const m = Math.min(1440, Math.max(0, Math.round(Number(cleanIntInput(e.target.value)) || 0))); upd((s) => { s.endedAt = new Date(+new Date(s.startedAt) + m * 60000).toISOString(); }); }} /></label>
         </div>
       )}
       <Textarea value={st.notes} onChange={(e) => upd((s) => { s.notes = e.target.value; })} placeholder={mode === "routine" ? "Routine notes" : "Workout notes"} className="mb-4 min-h-10 resize-none text-sm" rows={1} />
@@ -320,9 +323,9 @@ export function WorkoutEditor({ mode, initial, exercises, prev }: { mode: Mode; 
                           onClick={() => pv && upd((x) => { x.exercises[ei].sets = fillFromPrevious(x.exercises[ei].sets, si, pv.weight == null ? "" : String(toDisplay(pv.weight, unit)), pv.reps == null ? "" : String(pv.reps)); })}>
                           {pv ? `${pv.weight != null ? toDisplay(pv.weight, unit) : "BW"} × ${pv.reps ?? "-"}` : "—"}
                         </button>
-                        <Input inputMode="decimal" enterKeyHint="next" aria-label="Weight" className="h-11 px-1 text-center tabular-nums" placeholder={pv?.weight != null ? String(toDisplay(pv.weight, unit)) : ""} value={s.weight} onChange={(e) => { const v = e.target.value.replace(",", "."); upd((x) => { x.exercises[ei].sets = setFieldWithAutofill(x.exercises[ei].sets, si, "weight", v); }); }} />
-                        <Input inputMode="numeric" enterKeyHint="next" aria-label="Reps" className="h-11 px-1 text-center tabular-nums" placeholder={pv?.reps != null ? String(pv.reps) : ""} value={s.reps} onChange={(e) => { const v = e.target.value; upd((x) => { x.exercises[ei].sets = setFieldWithAutofill(x.exercises[ei].sets, si, "reps", v); }); }} />
-                        {showRpe && <Input inputMode="decimal" enterKeyHint="done" aria-label="RPE" className="h-11 px-1 text-center tabular-nums" value={s.rpe} onChange={(e) => upd((x) => { x.exercises[ei].sets[si].rpe = e.target.value; })} />}
+                        <Input inputMode="decimal" enterKeyHint="next" aria-label="Weight" className="h-11 px-1 text-center tabular-nums" placeholder={pv?.weight != null ? String(toDisplay(pv.weight, unit)) : ""} value={s.weight} onChange={(e) => { const v = cleanDecimalInput(e.target.value); upd((x) => { x.exercises[ei].sets = setFieldWithAutofill(x.exercises[ei].sets, si, "weight", v); }); }} />
+                        <Input inputMode="numeric" enterKeyHint="next" aria-label="Reps" className="h-11 px-1 text-center tabular-nums" placeholder={pv?.reps != null ? String(pv.reps) : ""} value={s.reps} onChange={(e) => { const v = cleanIntInput(e.target.value); upd((x) => { x.exercises[ei].sets = setFieldWithAutofill(x.exercises[ei].sets, si, "reps", v); }); }} />
+                        {showRpe && <Input inputMode="decimal" enterKeyHint="done" aria-label="RPE" className="h-11 px-1 text-center tabular-nums" value={s.rpe} onChange={(e) => { const v = cleanDecimalInput(e.target.value, 4); upd((x) => { x.exercises[ei].sets[si].rpe = v; }); }} />}
                         {mode === "routine" ? <button type="button" aria-label="Delete set" className="flex h-11 items-center justify-center text-muted-foreground" onClick={() => deleteSet(ei, si)}><X className="size-4" /></button> : (
                           <button type="button" aria-label="Complete set" onClick={() => toggleDone(ei, si)}
                             className={cn("flex h-11 items-center justify-center rounded-md border transition-colors active:translate-y-px", s.done ? "border-success bg-success text-white" : "bg-muted")}>
