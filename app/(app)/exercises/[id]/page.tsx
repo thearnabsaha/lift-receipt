@@ -34,7 +34,7 @@ export default async function ExercisePage({ params }: PageProps<"/exercises/[id
       {(demos as DemoIndex)[ex.id] && (
         <section className="mb-8" data-testid="exercise-demo">
           <p className="mono-label mb-3">How to</p>
-          <DemoBlock demo={(demos as DemoIndex)[ex.id]} name={ex.name} />
+          <DemoBlock demo={(demos as DemoIndex)[ex.id]} name={ex.name} exerciseId={ex.id} />
         </section>
       )}
       <div className="mb-8 empty:hidden"><FormVideos exerciseId={ex.id} name={ex.name} custom={!!ex.userId} /></div>

@@ -1,4 +1,4 @@
-# 92 of 171 built-in exercises have no reviewed Everkinetic demo (UI shows 'No demo yet')
+# 91 of 171 built-in exercises have no reviewed Everkinetic drawing; they use the authored steps in scripts/howto-steps.json and a form-video tile instead of a drawing
 Incline Chest Press (Machine)
 Chest Fly (Machine)
 Low Cable Fly
@@ -54,7 +54,6 @@ Single Leg Romanian Deadlift
 Hip Thrust (Barbell)
 Hip Thrust (Machine)
 Cable Pull Through
-Cable Kickback
 Kettlebell Swing
 Single Leg Calf Raise
 Plank

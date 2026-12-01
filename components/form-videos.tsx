@@ -5,7 +5,7 @@ import type { FormVideo } from "@/lib/data/exercise-videos";
 
 // Loaded on demand so the ~40 KB list never ships in the workout bundle.
 let cache: Promise<Record<string, FormVideo[]>> | null = null;
-const load = () => (cache ??= import("@/lib/data/exercise-videos").then((m) => m.EXERCISE_VIDEOS));
+export const loadFormVideos = () => (cache ??= import("@/lib/data/exercise-videos").then((m) => m.EXERCISE_VIDEOS));
 
 const watchUrl = (v: FormVideo) => v.vertical ? `https://www.youtube.com/shorts/${v.videoId}` : `https://www.youtube.com/watch?v=${v.videoId}`;
 /** Muted, inline, only ever built after an explicit tap, so background audio (YouTube Music etc.) is never interrupted. */
@@ -14,7 +14,7 @@ export const embedUrl = (id: string) =>
 export const searchUrl = (name: string) =>
   `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name} proper form`)}&sp=EgIYAQ%253D%253D`;
 
-function Thumb({ v, online }: { v: FormVideo; online: boolean }) {
+export function Thumb({ v, online }: { v: FormVideo; online: boolean }) {
   const [src, setSrc] = useState(`https://i.ytimg.com/vi/${v.videoId}/${v.vertical ? "oardefault" : "hqdefault"}.jpg`);
   const [failed, setFailed] = useState(false);
   if (!online || failed) return <span className="absolute inset-0 grid place-items-center p-2 text-center font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Video</span>;
@@ -31,7 +31,7 @@ export function FormVideos({ exerciseId, name, custom = false }: { exerciseId: s
   useEffect(() => {
     let live = true;
     setPlaying(null);
-    load().then((ix) => { if (live) setVideos(ix[exerciseId] ?? []); }).catch(() => { if (live) setVideos([]); });
+    loadFormVideos().then((ix) => { if (live) setVideos(ix[exerciseId] ?? []); }).catch(() => { if (live) setVideos([]); });
     const on = () => setOnline(navigator.onLine);
     on(); window.addEventListener("online", on); window.addEventListener("offline", on);
     return () => { live = false; window.removeEventListener("online", on); window.removeEventListener("offline", on); };
@@ -78,7 +78,7 @@ export function FormVideos({ exerciseId, name, custom = false }: { exerciseId: s
 
 /** Full-screen fixed overlay (not the Fullscreen API, which iOS Safari lacks for non-video elements).
  *  The iframe only exists while this is mounted, so closing stops playback. */
-function VideoViewer({ v, onClose }: { v: FormVideo; onClose: () => void }) {
+export function VideoViewer({ v, onClose }: { v: FormVideo; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const startY = useRef<number | null>(null);

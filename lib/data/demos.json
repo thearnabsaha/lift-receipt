@@ -7,7 +7,6 @@
    "/demos/0286-1.webp"
   ],
   "steps": [
-   "This exercise works the abs and lower back and is the proper version of an “ab roller”. This version is performed on your knees.",
    "Place a barbell on the floor in front of you.",
    "Start by kneeling in front of the bar, grip the barbell with a shoulder with overhand grip.",
    "With a slow controlled motion, roll the bar out so that your back is straight, bend your knees and keep your feet off the floor.",
@@ -20,6 +19,64 @@
   "secondary": [
    "Erector spinae",
    "Deltoid"
+  ]
+ },
+ "bi_air-squat": {
+  "src": "fortis",
+  "title": "Air Squat",
+  "frames": [],
+  "steps": [
+   "Stand with feet shoulder width apart, toes slightly out.",
+   "Reach your arms forward and sit your hips back and down.",
+   "Go down until your hips are below your knees, chest up.",
+   "Keep your heels on the floor.",
+   "Stand back up, squeezing your glutes at the top."
+  ],
+  "primary": [
+   "Quads"
+  ],
+  "secondary": [
+   "Glutes",
+   "Hamstrings"
+  ]
+ },
+ "bi_arnold-press": {
+  "src": "fortis",
+  "title": "Arnold Press",
+  "frames": [],
+  "steps": [
+   "Sit tall holding dumbbells in front of your shoulders, palms facing you.",
+   "Begin pressing up while rotating your palms to face forward.",
+   "Finish with your arms straight overhead, palms forward.",
+   "Reverse the rotation as you lower back to the start.",
+   "Move slowly and keep your core braced."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Front delts",
+   "Triceps"
+  ]
+ },
+ "bi_assault-bike": {
+  "src": "fortis",
+  "title": "Assault Bike",
+  "frames": [],
+  "steps": [
+   "Set the seat so your knee is slightly bent at the bottom of the pedal stroke.",
+   "Grip the handles and start pedalling easily.",
+   "Push and pull the handles in time with your legs.",
+   "Go hard for intervals; more effort means more resistance.",
+   "Finish with a few easy minutes."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Quads",
+   "Shoulders",
+   "Core"
   ]
  },
  "bi_back-extension": {
@@ -43,6 +100,81 @@
    "Core"
   ]
  },
+ "bi_band-pull-apart": {
+  "src": "fortis",
+  "title": "Band Pull Apart",
+  "frames": [],
+  "steps": [
+   "Hold a light band in front of you at shoulder height, hands shoulder width apart.",
+   "Keep your arms straight with a slight bend in the elbows.",
+   "Pull the band apart until it touches your chest.",
+   "Squeeze your shoulder blades together.",
+   "Return slowly to the start."
+  ],
+  "primary": [
+   "Rear delts"
+  ],
+  "secondary": [
+   "Upper back",
+   "Traps"
+  ]
+ },
+ "bi_battle-ropes": {
+  "src": "fortis",
+  "title": "Battle Ropes",
+  "frames": [],
+  "steps": [
+   "Hold one rope end in each hand and step back until there is a little slack.",
+   "Stand in a quarter squat with your core braced.",
+   "Move your arms up and down quickly to make waves in the ropes.",
+   "Keep the waves going all the way to the anchor.",
+   "Keep going for the set time."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Core",
+   "Forearms"
+  ]
+ },
+ "bi_bayesian-curl": {
+  "src": "fortis",
+  "title": "Bayesian Curl",
+  "frames": [],
+  "steps": [
+   "Set a handle on the low pulley and face away from the machine.",
+   "Step forward so your working arm is pulled slightly behind your body.",
+   "Curl the handle up while keeping your elbow back and still.",
+   "Squeeze the biceps at the top.",
+   "Lower slowly to a full stretch, then switch arms."
+  ],
+  "primary": [
+   "Biceps"
+  ],
+  "secondary": [
+   "Forearms"
+  ]
+ },
+ "bi_belt-squat": {
+  "src": "fortis",
+  "title": "Belt Squat",
+  "frames": [],
+  "steps": [
+   "Attach the belt around your hips and stand on the platform.",
+   "Hold the handles lightly for balance, feet shoulder width.",
+   "Squat down, keeping your torso upright.",
+   "Go as deep as you can control.",
+   "Drive up through your feet to stand."
+  ],
+  "primary": [
+   "Quads",
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings"
+  ]
+ },
  "bi_bench-dip": {
   "src": "0162",
   "title": "Bench Dips",
@@ -51,13 +183,12 @@
    "/demos/0162-1.webp"
   ],
   "steps": [
-   "This exercise is one of the most basic and still one of the best for building the triceps (muscles on the back of the arm).",
    "Place two benches parallel to each other 3-4 feet apart.",
    "Sit on one bench and place your feet on the edge of the other bench so that your legs are suspended between the 2 benches.",
    "Cross your feet for support.",
    "Hold onto the bench with your hands for support and slowly lower body towards the floor by bending your elbows.",
    "Pause and then return to starting position.",
-   "Note: Do not go below a 90 degree angle as this can cause on your shoulders."
+   "Note: Do not go below a 90 degree angle as this can cause on your shoulders."
   ],
   "primary": [
    "Triceps brachii"
@@ -97,7 +228,6 @@
    "/demos/0055-1.webp"
   ],
   "steps": [
-   "This is an exercise for chest, triceps and shoulder strengthening.",
    "Grasp the dumbbells in each hand and lie on a flat bench with your feet firmly on the ground.",
    "Extend your arms up over your chest with your palms facing forwards.",
    "Press the dumbbells up over your chest till your arm are fully extended this is your starting position.",
@@ -136,6 +266,47 @@
    "Triceps brachii"
   ]
  },
+ "bi_bent-over-row-barbell": {
+  "src": "fortis",
+  "title": "Bent Over Row (Barbell)",
+  "frames": [],
+  "steps": [
+   "Stand with feet hip width and grip the bar just outside your knees, palms down.",
+   "Hinge forward with a flat back until your torso is close to parallel, knees soft.",
+   "Pull the bar to your lower ribs, driving the elbows back.",
+   "Squeeze your shoulder blades together at the top.",
+   "Lower the bar until your arms are straight, keeping the back position."
+  ],
+  "primary": [
+   "Lats",
+   "Upper back"
+  ],
+  "secondary": [
+   "Biceps",
+   "Rear delts",
+   "Lower back"
+  ]
+ },
+ "bi_bent-over-row-dumbbell": {
+  "src": "fortis",
+  "title": "Bent Over Row (Dumbbell)",
+  "frames": [],
+  "steps": [
+   "Hold a dumbbell in each hand and hinge forward with a flat back, knees soft.",
+   "Let the dumbbells hang under your shoulders, palms facing each other.",
+   "Row the dumbbells to your hips, elbows close to your sides.",
+   "Squeeze your shoulder blades together briefly.",
+   "Lower them slowly until your arms are straight."
+  ],
+  "primary": [
+   "Lats",
+   "Upper back"
+  ],
+  "secondary": [
+   "Biceps",
+   "Rear delts"
+  ]
+ },
  "bi_bicep-curl-barbell": {
   "src": "0211",
   "title": "Biceps Curl: Barbell",
@@ -144,12 +315,11 @@
    "/demos/0211-1.webp"
   ],
   "steps": [
-   "This is a basic exercise for the biceps (arms).",
    "Stand with your feet shoulder width apart, your knees slightly bent and your abs drawn in.",
    "Grasp a barbell with palms facing up, approximately shoulder width apart.",
    "Lower your arms fully to above your thighs and bending only your elbows, raise the bar to your upper chest.",
    "Pause for a moment and then return to the starting position.",
-   "Note: Do not swing your hips or back during this exercise."
+   "Note: Do not swing your hips or back during this exercise."
   ],
   "primary": [
    "Biceps brachii"
@@ -212,7 +382,6 @@
    "/demos/0284-1.webp"
   ],
   "steps": [
-   "This exercise works your abs by raising your arms to meet your legs. The movements are similar to riding a bike.",
    "Lie on your back on a mat.",
    "Place your hands on either side of your head (over your ears).",
    "Raise your legs up, bending your knees and keeping your calves parallel to the floor.",
@@ -226,6 +395,25 @@
   ],
   "secondary": []
  },
+ "bi_box-jump": {
+  "src": "fortis",
+  "title": "Box Jump",
+  "frames": [],
+  "steps": [
+   "Stand facing a sturdy box, feet hip width apart.",
+   "Swing your arms back and dip into a quarter squat.",
+   "Jump up and land softly on the box with your whole foot.",
+   "Stand up tall on top.",
+   "Step down carefully, don't jump down."
+  ],
+  "primary": [
+   "Quads"
+  ],
+  "secondary": [
+   "Glutes",
+   "Calves"
+  ]
+ },
  "bi_box-squat": {
   "src": "0133",
   "title": "Squats: Barbell (to Bench)",
@@ -234,14 +422,15 @@
    "/demos/0133-1.webp"
   ],
   "steps": [
-   "This is s great overall exercise for the lower body. There are many variations on the squat, this one uses a bench to remind you how far down to squat.",
    "Place a bench behind you.",
    "Lifting a barbell off of a weight rack, position it on your shoulders.",
    "Place your feet slightly wider than shoulder width apart with your knees and toes pointed slightly outward.",
    "Drawing your abs in, descend slowly and squat down, bending at the knees and hips.",
    "Lower yourself as far as you can control without letting your body shift towards your toes (this will cause you to loose balance). Do not sit on the bench.",
    "Pause in the downward position and slowly return upright to the starting position.",
-   "A pad on the bar or towel on your shoulders can help improve your grip and reduce discomfort of the bar against your back. Practice the squat without any weight to allow yourself to become comfortable with the movements. Do not sit on the bench during the exercise."
+   "A pad on the bar or towel on your shoulders can help improve your grip and reduce discomfort of the bar against your back.",
+   "Practice the squat without any weight to allow yourself to become comfortable with the movements.",
+   "Do not sit on the bench during the exercise."
   ],
   "primary": [
    "Quadriceps"
@@ -251,6 +440,45 @@
    "Gastrocnemius",
    "Soleus",
    "Ischiocrural muscles"
+  ]
+ },
+ "bi_bulgarian-split-squat": {
+  "src": "fortis",
+  "title": "Bulgarian Split Squat",
+  "frames": [],
+  "steps": [
+   "Stand in front of a bench and rest the top of your back foot on it.",
+   "Hold dumbbells at your sides, front foot far enough forward to stay balanced.",
+   "Lower straight down until your back knee nearly touches the floor.",
+   "Keep your front knee tracking over your toes.",
+   "Drive up through your front foot, finish the set, then switch legs."
+  ],
+  "primary": [
+   "Quads",
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings"
+  ]
+ },
+ "bi_burpee": {
+  "src": "fortis",
+  "title": "Burpee",
+  "frames": [],
+  "steps": [
+   "Stand with feet shoulder width apart.",
+   "Squat down and place your hands on the floor.",
+   "Jump your feet back into a plank and lower your chest to the floor.",
+   "Push up, jump your feet back to your hands.",
+   "Jump up with your arms overhead."
+  ],
+  "primary": [
+   "Full body"
+  ],
+  "secondary": [
+   "Chest",
+   "Quads",
+   "Core"
   ]
  },
  "bi_cable-crossover": {
@@ -274,6 +502,63 @@
    "Deltoid"
   ]
  },
+ "bi_cable-crunch": {
+  "src": "fortis",
+  "title": "Cable Crunch",
+  "frames": [],
+  "steps": [
+   "Attach a rope to a high pulley and kneel facing the machine.",
+   "Hold the rope beside your head.",
+   "Crunch down, bringing your elbows toward your thighs by rounding your spine.",
+   "Keep your hips still.",
+   "Return slowly to the start."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Obliques"
+  ]
+ },
+ "bi_cable-kickback": {
+  "src": "0112",
+  "title": "One Legged Cable Kickback",
+  "frames": [
+   "/demos/0112-0.webp",
+   "/demos/0112-1.webp"
+  ],
+  "steps": [
+   "Standing at a cable tower attach an ankle cuff to a low pulley.",
+   "Facing the weight stack, with a slight bend in your knees and your abs drawn in",
+   "Slowly kick your ankle back in and arc as high as you are able to.",
+   "Return to starting position and switch ankles."
+  ],
+  "primary": [
+   "Glutaeus maximus"
+  ],
+  "secondary": [
+   "Ischiocrural muscles"
+  ]
+ },
+ "bi_cable-pull-through": {
+  "src": "fortis",
+  "title": "Cable Pull Through",
+  "frames": [],
+  "steps": [
+   "Attach a rope to a low pulley and face away from the machine.",
+   "Hold the rope between your legs and step forward.",
+   "Hinge at the hips, letting the rope pull back between your legs.",
+   "Drive your hips forward to stand tall.",
+   "Squeeze your glutes at the top without leaning back."
+  ],
+  "primary": [
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Lower back"
+  ]
+ },
  "bi_cable-rope-hammer-curl": {
   "src": "0216",
   "title": "Hammer Curls with Rope and Cable",
@@ -282,8 +567,11 @@
    "/demos/0216-1.webp"
   ],
   "steps": [
-   "Using the rope with the cable machine allows you isolate the biceps with this version of the Hammer Curl. This is a good exercise for beginners.",
-   "Attach a rope to a cable pulley to the bottom of the weight stack. Stand with your feet shoulder width apart, your knees slightly bent and your abs drawn in. Grasp the rope with a close underhand grip (palms facing up). Lower your arms fully to above your thighs and bending only your elbows, raise the rope to your upper chest. Pause for a moment and then return to the starting position.",
+   "Attach a rope to a cable pulley to the bottom of the weight stack.",
+   "Stand with your feet shoulder width apart, your knees slightly bent and your abs drawn in.",
+   "Grasp the rope with a close underhand grip (palms facing up).",
+   "Lower your arms fully to above your thighs and bending only your elbows, raise the rope to your upper chest.",
+   "Pause for a moment and then return to the starting position.",
    "Note: Keep your elbows at your side throughout this exercise. Do not swing your hips or back during this exercise."
   ],
   "primary": [
@@ -299,12 +587,11 @@
    "/demos/0273-1.webp"
   ],
   "steps": [
-   "This exercise uses a Leg Press Machine to work your calves. You can perform this exercise along with Leg Presses.",
    "Sit down on a Leg Press Machine and press the plate up as if you were performing a leg press.",
    "Slide your feet down so that the balls of your feet are pressing against the rack (with your heels hanging free).",
    "Keeping the handles locked, press up and flex your toes and then slowly bring your toes back towards your body.",
    "Perform theses movements slowly for maximum benefit.",
-   "Note: Use a lighter weight on this exercise than you are able to lift with a leg press until you are familiar with the movements."
+   "Note: Use a lighter weight on this exercise than you are able to lift with a leg press until you are familiar with the movements."
   ],
   "primary": [
    "Gastrocnemius",
@@ -356,6 +643,24 @@
    "Triceps brachii"
   ]
  },
+ "bi_chest-fly-machine": {
+  "src": "fortis",
+  "title": "Chest Fly (Machine)",
+  "frames": [],
+  "steps": [
+   "Set the seat so the handles are at chest height.",
+   "Sit tall with your back on the pad and grab the handles with a slight bend in your elbows.",
+   "Bring the handles together in a wide arc in front of your chest.",
+   "Squeeze your chest for a moment at the middle.",
+   "Let the handles open slowly until you feel a stretch, keeping the elbow bend fixed."
+  ],
+  "primary": [
+   "Chest"
+  ],
+  "secondary": [
+   "Front delts"
+  ]
+ },
  "bi_chest-press-machine": {
   "src": "0066",
   "title": "Bench Press: Machine",
@@ -375,6 +680,68 @@
   "secondary": [
    "Triceps brachii",
    "Deltoid"
+  ]
+ },
+ "bi_chest-supported-row-dumbbell": {
+  "src": "fortis",
+  "title": "Chest Supported Row (Dumbbell)",
+  "frames": [],
+  "steps": [
+   "Set an incline bench to about 30–45° and lie chest-down on it.",
+   "Let a dumbbell hang from each hand, arms straight.",
+   "Row the dumbbells up, driving your elbows back past your torso.",
+   "Squeeze your shoulder blades together without lifting your chest off the pad.",
+   "Lower slowly to a full stretch."
+  ],
+  "primary": [
+   "Upper back",
+   "Lats"
+  ],
+  "secondary": [
+   "Rear delts",
+   "Biceps"
+  ]
+ },
+ "bi_chin-up": {
+  "src": "fortis",
+  "title": "Chin Up",
+  "frames": [],
+  "steps": [
+   "Grab the bar with palms facing you, about shoulder width apart.",
+   "Hang with straight arms and your core braced.",
+   "Pull yourself up until your chin clears the bar.",
+   "Lead with your chest and keep your legs still.",
+   "Lower yourself all the way down under control."
+  ],
+  "primary": [
+   "Lats",
+   "Biceps"
+  ],
+  "secondary": [
+   "Upper back",
+   "Forearms"
+  ]
+ },
+ "bi_clean-and-jerk": {
+  "src": "fortis",
+  "title": "Clean and Jerk",
+  "frames": [],
+  "steps": [
+   "Clean the bar from the floor to your shoulders and stand up.",
+   "Reset your grip and breathe, elbows slightly forward.",
+   "Dip and drive the bar overhead with your legs.",
+   "Split your feet and lock your arms out under the bar.",
+   "Bring your feet together, then lower the bar safely."
+  ],
+  "primary": [
+   "Glutes",
+   "Quads",
+   "Shoulders"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Traps",
+   "Triceps"
   ]
  },
  "bi_close-grip-bench-press": {
@@ -434,7 +801,7 @@
    "With your elbow pressed against your inner thigh, curl the dumbbell up towards your chest.",
    "Slowly return to the starting position.",
    "Repeat and switch arms.",
-   "Note: Keep all of your body still except the arm you are exercising."
+   "Note: Keep all of your body still except the arm you are exercising."
   ],
   "primary": [
    "Biceps brachii"
@@ -451,7 +818,6 @@
    "/demos/0291-1.webp"
   ],
   "steps": [
-   "This is the most common abdominal exercise and possibly the most often improperly performed. Here is how to perform it correctly.",
    "Lie on your back with your feet up on a bench and your knees bent at a 90 degree angle.",
    "Place your hands across your chest or on either side of your head (over your ears).",
    "Raise your head, shoulders and chest off the floor and towards your knees, crunching your abs.",
@@ -462,6 +828,63 @@
    "Abdominals"
   ],
   "secondary": []
+ },
+ "bi_cycling": {
+  "src": "fortis",
+  "title": "Cycling",
+  "frames": [],
+  "steps": [
+   "Set the saddle so your knee is slightly bent at the bottom of the pedal stroke.",
+   "Start pedalling with light resistance to warm up.",
+   "Keep your upper body relaxed and your core engaged.",
+   "Increase the resistance or cadence for your workout.",
+   "Finish with a few easy minutes."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Quads",
+   "Glutes",
+   "Calves"
+  ]
+ },
+ "bi_dead-bug": {
+  "src": "fortis",
+  "title": "Dead Bug",
+  "frames": [],
+  "steps": [
+   "Lie on your back with arms pointing at the ceiling and knees bent at 90° above your hips.",
+   "Press your lower back into the floor.",
+   "Slowly extend one arm overhead and the opposite leg out straight.",
+   "Return to the start.",
+   "Repeat on the other side."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Core"
+  ]
+ },
+ "bi_dead-hang": {
+  "src": "fortis",
+  "title": "Dead Hang",
+  "frames": [],
+  "steps": [
+   "Grab a pull-up bar with an overhand grip about shoulder width.",
+   "Lift your feet so you hang with straight arms.",
+   "Keep your shoulders slightly engaged, not fully shrugged up to your ears.",
+   "Breathe steadily and hold for time.",
+   "Step down under control."
+  ],
+  "primary": [
+   "Forearms"
+  ],
+  "secondary": [
+   "Lats",
+   "Shoulders"
+  ]
  },
  "bi_deadlift-barbell": {
   "src": "0099",
@@ -484,6 +907,27 @@
    "Ischiocrural muscles",
    "Gastrocnemius",
    "Soleus"
+  ]
+ },
+ "bi_deadlift-trap-bar": {
+  "src": "fortis",
+  "title": "Deadlift (Trap Bar)",
+  "frames": [],
+  "steps": [
+   "Stand in the centre of the trap bar with feet hip width apart.",
+   "Hinge and bend your knees to grip the handles, chest up and back flat.",
+   "Brace your core, then push the floor away to stand up tall.",
+   "Lock out by squeezing your glutes, without leaning back.",
+   "Lower the bar by sitting the hips back and bending the knees."
+  ],
+  "primary": [
+   "Quads",
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Lower back",
+   "Traps"
   ]
  },
  "bi_decline-bench-press-barbell": {
@@ -560,7 +1004,6 @@
    "/demos/0188-1.webp"
   ],
   "steps": [
-   "This version of the Pushup isolates the tricep (back of the arm) muscles.",
    "Kneel down on the floor or a mat, placing your hand thumbs together and raise your up on your toes.",
    "Draw your abs in and keep your back and neck in a straight line.",
    "Slowly lower your body towards the floor, by bending your arms, until you are nearly touching the floor.",
@@ -571,6 +1014,44 @@
   ],
   "secondary": [
    "Pectoralis major"
+  ]
+ },
+ "bi_dragon-flag": {
+  "src": "fortis",
+  "title": "Dragon Flag",
+  "frames": [],
+  "steps": [
+   "Lie on a bench and grip it behind your head.",
+   "Lift your body so only your upper back touches the bench.",
+   "Keep your body straight from shoulders to toes.",
+   "Lower your body slowly without bending at the hips.",
+   "Raise back up under control."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Core",
+   "Lats"
+  ]
+ },
+ "bi_elliptical": {
+  "src": "fortis",
+  "title": "Elliptical",
+  "frames": [],
+  "steps": [
+   "Step onto the pedals and hold the handles.",
+   "Start striding at an easy pace.",
+   "Stand tall and push and pull the handles in rhythm with your legs.",
+   "Increase the resistance or incline for your workout.",
+   "Slow down gradually to finish."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Quads",
+   "Glutes"
   ]
  },
  "bi_ez-bar-curl": {
@@ -594,6 +1075,64 @@
    "Forearm"
   ]
  },
+ "bi_face-pull": {
+  "src": "fortis",
+  "title": "Face Pull",
+  "frames": [],
+  "steps": [
+   "Set a rope on a cable at upper-chest to face height.",
+   "Grab the rope with palms facing each other and step back until your arms are straight.",
+   "Pull the rope toward your face, splitting the ends apart beside your ears.",
+   "Finish with your elbows high and hands rotated back.",
+   "Return slowly to straight arms."
+  ],
+  "primary": [
+   "Rear delts"
+  ],
+  "secondary": [
+   "Upper back",
+   "Traps"
+  ]
+ },
+ "bi_farmer-s-walk": {
+  "src": "fortis",
+  "title": "Farmer's Walk",
+  "frames": [],
+  "steps": [
+   "Pick up a heavy dumbbell in each hand using a good deadlift position.",
+   "Stand tall with your shoulders back and core braced.",
+   "Walk forward in short, controlled steps.",
+   "Keep the weights from swinging and don't lean to either side.",
+   "Set the weights down by bending your knees with a flat back."
+  ],
+  "primary": [
+   "Forearms",
+   "Traps"
+  ],
+  "secondary": [
+   "Core",
+   "Glutes"
+  ]
+ },
+ "bi_floor-press-barbell": {
+  "src": "fortis",
+  "title": "Floor Press (Barbell)",
+  "frames": [],
+  "steps": [
+   "Lie on the floor under a racked bar (or have it handed to you) with knees bent or legs straight.",
+   "Grip the bar a little wider than shoulder width and unrack it over your chest.",
+   "Lower the bar until your upper arms rest lightly on the floor.",
+   "Pause without bouncing, then press the bar back up over your chest.",
+   "Keep your wrists stacked over your elbows."
+  ],
+  "primary": [
+   "Chest"
+  ],
+  "secondary": [
+   "Triceps",
+   "Front delts"
+  ]
+ },
  "bi_front-raise-dumbbell": {
   "src": "0033",
   "title": "Front Dumbbell Raise",
@@ -604,13 +1143,31 @@
   "steps": [
    "Stand with a dumbbell in each hand with an overhand grip, your feet shoulder width apart and your abs drawn in.",
    "Keeping each arm straight raise your left arm to just above shoulder height.",
-   "Pause for a moment then in a controlled motion lower the weight to starting position and repeat with your right arm.",
-   "<h3></h3>"
+   "Pause for a moment then in a controlled motion lower the weight to starting position and repeat with your right arm."
   ],
   "primary": [
    "Deltoid"
   ],
   "secondary": []
+ },
+ "bi_front-raise-plate": {
+  "src": "fortis",
+  "title": "Front Raise (Plate)",
+  "frames": [],
+  "steps": [
+   "Hold a weight plate at the sides with both hands, arms nearly straight.",
+   "Stand tall with your core braced.",
+   "Raise the plate in front of you to about eye level.",
+   "Pause briefly at the top.",
+   "Lower it slowly back to your thighs."
+  ],
+  "primary": [
+   "Front delts"
+  ],
+  "secondary": [
+   "Shoulders",
+   "Upper back"
+  ]
  },
  "bi_front-squat": {
   "src": "0138",
@@ -620,7 +1177,6 @@
    "/demos/0138-1.webp"
   ],
   "steps": [
-   "The Front Squat works the same muscles as the rear squat without placing the weight of the bar on your shoulders. This exercise can be a good substitute for people with back and neck injuries.",
    "Place the barbell on your upper chest, resting it across your front deltoids and holding it with your arms crossed securely.",
    "Keep your head and back straight, abs drawn in and toes pointing slightly outward.",
    "Slowly “squat” down so your upper thighs are parallel to the floor.",
@@ -654,6 +1210,45 @@
    "Core"
   ]
  },
+ "bi_glute-ham-raise": {
+  "src": "fortis",
+  "title": "Glute Ham Raise",
+  "frames": [],
+  "steps": [
+   "Set up in the GHD with your feet against the plate and knees just behind the pad.",
+   "Start with your body upright from knees to head.",
+   "Lower your torso forward until it is parallel to the floor.",
+   "Curl yourself back up using your hamstrings.",
+   "Keep your hips straight the whole time."
+  ],
+  "primary": [
+   "Hamstrings"
+  ],
+  "secondary": [
+   "Glutes",
+   "Lower back",
+   "Calves"
+  ]
+ },
+ "bi_goblet-squat": {
+  "src": "fortis",
+  "title": "Goblet Squat",
+  "frames": [],
+  "steps": [
+   "Hold a dumbbell vertically at your chest with both hands.",
+   "Stand with feet a little wider than shoulder width, toes slightly out.",
+   "Squat down between your legs, keeping your chest up and elbows inside your knees.",
+   "Go as deep as you can with a flat back.",
+   "Drive up through your feet to stand."
+  ],
+  "primary": [
+   "Quads"
+  ],
+  "secondary": [
+   "Glutes",
+   "Core"
+  ]
+ },
  "bi_good-morning": {
   "src": "0101",
   "title": "Good Mornings: Barbell",
@@ -682,7 +1277,6 @@
    "/demos/0123-1.webp"
   ],
   "steps": [
-   "This exercise is a variation of the Squat which uses a machine.  This exercise may be preferred by beginners.",
    "Lie face up on a Hack Squat machine with your shoulders against the pad.",
    "Place your feet facing forward at slightly less than shoulder width apart with your toes point slightly outward.",
    "Release the dock levers and place your hands on the hand grips.",
@@ -707,7 +1301,6 @@
    "/demos/0227-1.webp"
   ],
   "steps": [
-   "This exercise uses a hammering (up and down) motion to isolate the biceps.",
    "Stand with your feet shoulder width apart, your knees slightly bent and your abs drawn in.",
    "Grasp a dumbbell in each hand so your palms are facing each other.",
    "Extend your arms so they are at the sides of your body.",
@@ -719,6 +1312,105 @@
    "Biceps brachii"
   ],
   "secondary": []
+ },
+ "bi_handstand-push-up": {
+  "src": "fortis",
+  "title": "Handstand Push Up",
+  "frames": [],
+  "steps": [
+   "Kick up into a handstand against a wall, hands slightly wider than shoulders.",
+   "Keep your body tight and your elbows pointing back, not flared.",
+   "Lower your head under control until it lightly touches the floor or a pad.",
+   "Press back up until your arms are straight.",
+   "Start with a pike push up if you can't do a full rep yet."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Triceps",
+   "Upper back",
+   "Core"
+  ]
+ },
+ "bi_hang-clean": {
+  "src": "fortis",
+  "title": "Hang Clean",
+  "frames": [],
+  "steps": [
+   "Stand holding the bar at hip height, hands just outside your legs.",
+   "Hinge to lower the bar to just above your knees.",
+   "Drive your hips forward explosively and shrug.",
+   "Pull under the bar and catch it on your shoulders, elbows high.",
+   "Stand up tall to finish the rep."
+  ],
+  "primary": [
+   "Glutes",
+   "Quads"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Traps",
+   "Shoulders"
+  ]
+ },
+ "bi_hanging-knee-raise": {
+  "src": "fortis",
+  "title": "Hanging Knee Raise",
+  "frames": [],
+  "steps": [
+   "Hang from a pull-up bar with straight arms.",
+   "Brace your core to stop swinging.",
+   "Bring your knees up toward your chest.",
+   "Curl your pelvis up at the top.",
+   "Lower your legs slowly."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Hip flexors",
+   "Forearms"
+  ]
+ },
+ "bi_hanging-leg-raise": {
+  "src": "fortis",
+  "title": "Hanging Leg Raise",
+  "frames": [],
+  "steps": [
+   "Hang from a pull-up bar with straight arms.",
+   "Brace your core to stop swinging.",
+   "Raise your straight legs until they are at least parallel to the floor.",
+   "Curl your pelvis up slightly at the top.",
+   "Lower slowly without swinging."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Hip flexors",
+   "Forearms"
+  ]
+ },
+ "bi_high-bar-squat": {
+  "src": "fortis",
+  "title": "High Bar Squat",
+  "frames": [],
+  "steps": [
+   "Rest the bar on top of your traps, below the neck, hands just outside shoulders.",
+   "Stand with feet shoulder width and toes slightly out.",
+   "Brace and sit straight down, knees tracking over your toes, torso upright.",
+   "Go down until your hips are at least level with your knees.",
+   "Drive up through your whole foot to stand tall."
+  ],
+  "primary": [
+   "Quads"
+  ],
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ]
  },
  "bi_hip-abduction-machine": {
   "src": "0156",
@@ -751,13 +1443,69 @@
    "Sit on the machine and place your knees against the pads.",
    "Draw your abs in and “adduct” or move your thighs together.",
    "Slowly return to the starting position and repeat.",
-   "Note: Maintain the same level of resistance throughout this exercise for best results."
+   "Note: Maintain the same level of resistance throughout this exercise for best results."
   ],
   "primary": [
    "Quadriceps"
   ],
   "secondary": [
    "Ischiocrural muscles"
+  ]
+ },
+ "bi_hip-thrust-barbell": {
+  "src": "fortis",
+  "title": "Hip Thrust (Barbell)",
+  "frames": [],
+  "steps": [
+   "Sit with your upper back against a bench and a padded barbell over your hips.",
+   "Plant your feet flat, about shoulder width, knees bent.",
+   "Drive through your heels to lift your hips until your body is flat from shoulders to knees.",
+   "Squeeze your glutes hard at the top, chin tucked.",
+   "Lower your hips under control."
+  ],
+  "primary": [
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Quads"
+  ]
+ },
+ "bi_hip-thrust-machine": {
+  "src": "fortis",
+  "title": "Hip Thrust (Machine)",
+  "frames": [],
+  "steps": [
+   "Sit in the machine with your upper back on the pad and the belt over your hips.",
+   "Place your feet flat on the platform, knees bent.",
+   "Drive your hips up until your torso and thighs are in a straight line.",
+   "Squeeze your glutes at the top.",
+   "Lower slowly."
+  ],
+  "primary": [
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings"
+  ]
+ },
+ "bi_hollow-hold": {
+  "src": "fortis",
+  "title": "Hollow Hold",
+  "frames": [],
+  "steps": [
+   "Lie on your back with arms overhead and legs straight.",
+   "Press your lower back into the floor.",
+   "Lift your shoulders and legs a few inches off the floor.",
+   "Hold the banana shape without arching your back.",
+   "Breathe steadily and hold for time."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Core",
+   "Hip flexors"
   ]
  },
  "bi_incline-bench-press-barbell": {
@@ -824,6 +1572,25 @@
    "Deltoid"
   ]
  },
+ "bi_incline-chest-press-machine": {
+  "src": "fortis",
+  "title": "Incline Chest Press (Machine)",
+  "frames": [],
+  "steps": [
+   "Set the seat so the handles line up with your upper chest.",
+   "Sit with your back and head against the pad, feet flat, shoulder blades pulled back.",
+   "Press the handles up and away until your arms are almost straight, without locking the elbows.",
+   "Pause, then lower under control until you feel a stretch across the chest.",
+   "Keep your shoulders down and back for every rep."
+  ],
+  "primary": [
+   "Chest"
+  ],
+  "secondary": [
+   "Front delts",
+   "Triceps"
+  ]
+ },
  "bi_incline-curl-dumbbell": {
   "src": "0214",
   "title": "Alternating Incline Curl with Dumbbell",
@@ -842,6 +1609,25 @@
    "Biceps brachii"
   ],
   "secondary": []
+ },
+ "bi_incline-push-up": {
+  "src": "fortis",
+  "title": "Incline Push Up",
+  "frames": [],
+  "steps": [
+   "Place your hands slightly wider than shoulder width on a bench or box.",
+   "Walk your feet back so your body forms a straight line from head to heels.",
+   "Lower your chest to the edge of the bench, elbows at about 45° from your body.",
+   "Push back up until your arms are straight.",
+   "Keep your core and glutes tight so your hips don't sag."
+  ],
+  "primary": [
+   "Chest"
+  ],
+  "secondary": [
+   "Triceps",
+   "Front delts"
+  ]
  },
  "bi_inverted-row": {
   "src": "0086",
@@ -874,7 +1660,8 @@
    "/demos/0175-1.webp"
   ],
   "steps": [
-   "This exercise is named after the inventor, J.M. Blakley. This is an advanced exercise used by bodybuilders and power lifters to build explosive power in the triceps muscle (back of the arms).",
+   "Blakley.",
+   "This is an advanced exercise used by bodybuilders and power lifters to build explosive power in the triceps muscle (back of the arms).",
    "Lay on a flat bench with your head just at the end of the bench.",
    "Grasp the bar with a medium overhand grip keeping your elbows close to your side, over your sternum (mid chest).",
    "Lower the bar towards your sternum at a regular pace, then pause for a moment.",
@@ -886,6 +1673,123 @@
   ],
   "secondary": [
    "Deltoid"
+  ]
+ },
+ "bi_jump-rope": {
+  "src": "fortis",
+  "title": "Jump Rope",
+  "frames": [],
+  "steps": [
+   "Hold the handles at hip height with your elbows close to your sides.",
+   "Turn the rope with your wrists, not your arms.",
+   "Jump just high enough to clear the rope, landing softly on the balls of your feet.",
+   "Keep a steady rhythm.",
+   "Rest briefly when you trip, then start again."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Calves",
+   "Shoulders"
+  ]
+ },
+ "bi_kettlebell-clean-and-press": {
+  "src": "fortis",
+  "title": "Kettlebell Clean and Press",
+  "frames": [],
+  "steps": [
+   "Start with the kettlebell between your feet and hinge to grab it.",
+   "Snap your hips to clean it to the rack position at your shoulder.",
+   "Brace and press it overhead until your arm is straight.",
+   "Lower it back to the rack, then to the floor or into the next clean.",
+   "Finish the set, then switch hands."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Glutes",
+   "Hamstrings",
+   "Core"
+  ]
+ },
+ "bi_kettlebell-swing": {
+  "src": "fortis",
+  "title": "Kettlebell Swing",
+  "frames": [],
+  "steps": [
+   "Stand with feet a bit wider than shoulders, kettlebell on the floor in front of you.",
+   "Hinge and hike the kettlebell back between your legs.",
+   "Snap your hips forward to swing it up to chest height.",
+   "Let your arms stay loose; the hips do the work.",
+   "Let it swing back down and hinge into the next rep."
+  ],
+  "primary": [
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Core",
+   "Shoulders"
+  ]
+ },
+ "bi_landmine-press": {
+  "src": "fortis",
+  "title": "Landmine Press",
+  "frames": [],
+  "steps": [
+   "Wedge one end of a barbell in a landmine and hold the other end at shoulder height.",
+   "Stand in a staggered stance with your core braced.",
+   "Press the bar up and forward until your arm is straight.",
+   "Keep your torso still, without twisting.",
+   "Lower back to your shoulder under control."
+  ],
+  "primary": [
+   "Front delts",
+   "Chest"
+  ],
+  "secondary": [
+   "Triceps",
+   "Core"
+  ]
+ },
+ "bi_lat-pulldown-cable": {
+  "src": "fortis",
+  "title": "Lat Pulldown (Cable)",
+  "frames": [],
+  "steps": [
+   "Sit with your thighs locked under the pads.",
+   "Grab the bar a little wider than shoulder width, palms forward.",
+   "Lean back slightly and pull the bar to your upper chest, elbows down and back.",
+   "Squeeze your lats briefly at the bottom.",
+   "Let the bar rise slowly until your arms are straight."
+  ],
+  "primary": [
+   "Lats"
+  ],
+  "secondary": [
+   "Biceps",
+   "Upper back",
+   "Rear delts"
+  ]
+ },
+ "bi_lateral-raise-cable": {
+  "src": "fortis",
+  "title": "Lateral Raise (Cable)",
+  "frames": [],
+  "steps": [
+   "Set a handle on the lowest pulley and stand side-on to the machine.",
+   "Grab the handle with the far hand so the cable crosses in front of you.",
+   "Raise your arm out to the side to shoulder height, elbow slightly bent.",
+   "Pause briefly at the top.",
+   "Lower slowly, finish the set, then switch sides."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Traps"
   ]
  },
  "bi_lateral-raise-dumbbell": {
@@ -910,6 +1814,24 @@
    "Forearm"
   ]
  },
+ "bi_lateral-raise-machine": {
+  "src": "fortis",
+  "title": "Lateral Raise (Machine)",
+  "frames": [],
+  "steps": [
+   "Set the seat so your shoulders line up with the machine's pivot points.",
+   "Place your arms against the pads with elbows slightly bent.",
+   "Raise your arms out to the side until they reach shoulder height.",
+   "Pause briefly without shrugging.",
+   "Lower slowly to the start."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Traps"
+  ]
+ },
  "bi_leg-extension": {
   "src": "0142",
   "title": "Leg Extensions",
@@ -922,7 +1844,7 @@
    "Grasp the handles with your hands for support, keeping your hip and back against the bench.",
    "Slowly extend your legs until your knees are straight, but do not lock your knees.",
    "Hold for a moment and then with controlled movements return to the starting position.",
-   "Note: Use controlled movements for this exercise, do not swing the weight up."
+   "Note: Use controlled movements for this exercise, do not swing the weight up."
   ],
   "primary": [
    "Quadriceps"
@@ -937,7 +1859,6 @@
    "/demos/0127-1.webp"
   ],
   "steps": [
-   "Along with the Squat, this exercise is crucial for building and strengthening the legs.",
    "Adjust the seat of the machine so that your feet comfortably reach the crosspiece with a slight bend in your knees.",
    "To begin, press your feet forward at a shoulder width stance and release the safety locks.",
    "Slowly lower the weight towards your body, keeping your abs drawn in and your knees moving in the same direction as your feet to a 90 degree angle.",
@@ -950,6 +1871,24 @@
    "Gastrocnemius",
    "Soleus",
    "Ischiocrural muscles"
+  ]
+ },
+ "bi_low-cable-fly": {
+  "src": "fortis",
+  "title": "Low Cable Fly",
+  "frames": [],
+  "steps": [
+   "Set both pulleys at the lowest position and grab a handle in each hand.",
+   "Step forward into a split stance with a slight lean and soft elbows.",
+   "Sweep your hands up and together in an arc until they meet around upper-chest height.",
+   "Squeeze the upper chest briefly at the top.",
+   "Lower the handles back along the same arc under control."
+  ],
+  "primary": [
+   "Chest"
+  ],
+  "secondary": [
+   "Front delts"
   ]
  },
  "bi_lunge-dumbbell": {
@@ -1015,6 +1954,140 @@
   ],
   "secondary": []
  },
+ "bi_meadows-row": {
+  "src": "fortis",
+  "title": "Meadows Row",
+  "frames": [],
+  "steps": [
+   "Wedge one end of a barbell in a corner or landmine and load the other end.",
+   "Stand side-on to the bar in a staggered stance and hinge forward.",
+   "Grip the end of the bar overhand with the hand nearest to it.",
+   "Row the bar up, driving your elbow high and back.",
+   "Lower under control, finish the set, then switch sides."
+  ],
+  "primary": [
+   "Lats",
+   "Upper back"
+  ],
+  "secondary": [
+   "Rear delts",
+   "Biceps"
+  ]
+ },
+ "bi_mountain-climber": {
+  "src": "fortis",
+  "title": "Mountain Climber",
+  "frames": [],
+  "steps": [
+   "Start in a high plank with hands under your shoulders.",
+   "Drive one knee toward your chest.",
+   "Switch legs quickly, as if running in place.",
+   "Keep your hips level with your shoulders.",
+   "Keep going for reps or time."
+  ],
+  "primary": [
+   "Core"
+  ],
+  "secondary": [
+   "Shoulders",
+   "Quads"
+  ]
+ },
+ "bi_muscle-up": {
+  "src": "fortis",
+  "title": "Muscle Up",
+  "frames": [],
+  "steps": [
+   "Hang from the bar with a firm grip, slightly narrower than for a pull-up.",
+   "Pull explosively, bringing the bar toward your lower chest.",
+   "Lean your chest over the bar as you rotate your wrists over.",
+   "Press up until your arms are straight above the bar.",
+   "Lower yourself back down under control."
+  ],
+  "primary": [
+   "Lats",
+   "Chest"
+  ],
+  "secondary": [
+   "Triceps",
+   "Biceps",
+   "Core"
+  ]
+ },
+ "bi_nordic-hamstring-curl": {
+  "src": "fortis",
+  "title": "Nordic Hamstring Curl",
+  "frames": [],
+  "steps": [
+   "Kneel on a pad with your ankles anchored under something solid or held by a partner.",
+   "Keep your body straight from knees to head.",
+   "Lower yourself forward as slowly as you can.",
+   "Catch yourself with your hands near the bottom.",
+   "Push off lightly and pull yourself back up with your hamstrings."
+  ],
+  "primary": [
+   "Hamstrings"
+  ],
+  "secondary": [
+   "Glutes",
+   "Calves"
+  ]
+ },
+ "bi_overhead-press-barbell": {
+  "src": "fortis",
+  "title": "Overhead Press (Barbell)",
+  "frames": [],
+  "steps": [
+   "Unrack the bar at collarbone height, hands just outside shoulder width.",
+   "Stand with feet hip width, glutes and core braced.",
+   "Press the bar straight up, moving your head back slightly to let it pass.",
+   "Lock out overhead with the bar over your mid-foot and your head through.",
+   "Lower the bar back to your collarbones under control."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Triceps",
+   "Upper back",
+   "Core"
+  ]
+ },
+ "bi_overhead-press-dumbbell": {
+  "src": "fortis",
+  "title": "Overhead Press (Dumbbell)",
+  "frames": [],
+  "steps": [
+   "Stand with a dumbbell in each hand at shoulder height, palms forward.",
+   "Brace your core and squeeze your glutes.",
+   "Press the dumbbells overhead until your arms are straight.",
+   "Avoid arching your lower back.",
+   "Lower them back to shoulder height under control."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Triceps",
+   "Core"
+  ]
+ },
+ "bi_overhead-triceps-extension-cable": {
+  "src": "fortis",
+  "title": "Overhead Triceps Extension (Cable)",
+  "frames": [],
+  "steps": [
+   "Attach a rope to a cable and face away from the machine.",
+   "Hold the rope behind your head with your elbows pointing forward.",
+   "Step forward into a split stance and lean slightly.",
+   "Extend your arms forward and up until they are straight.",
+   "Return slowly, keeping your elbows in place."
+  ],
+  "primary": [
+   "Triceps"
+  ],
+  "secondary": []
+ },
  "bi_overhead-triceps-extension-dumbbell": {
   "src": "0198",
   "title": "Triceps Extension: Dumbbell (Standing)",
@@ -1033,6 +2106,123 @@
   ],
   "secondary": []
  },
+ "bi_pallof-press": {
+  "src": "fortis",
+  "title": "Pallof Press",
+  "frames": [],
+  "steps": [
+   "Set a cable handle at chest height and stand side-on to the machine.",
+   "Hold the handle at your chest with both hands and step away to add tension.",
+   "Press the handle straight out in front of you.",
+   "Resist the pull back toward the machine; don't rotate.",
+   "Bring it back to your chest, then switch sides."
+  ],
+  "primary": [
+   "Core"
+  ],
+  "secondary": [
+   "Obliques"
+  ]
+ },
+ "bi_pendlay-row": {
+  "src": "fortis",
+  "title": "Pendlay Row",
+  "frames": [],
+  "steps": [
+   "Set up over the bar with your torso parallel to the floor and a flat back.",
+   "Grip the bar a little wider than shoulder width.",
+   "Row the bar explosively from the floor to your lower chest.",
+   "Return the bar to the floor so it comes to a dead stop.",
+   "Reset your back position before every rep."
+  ],
+  "primary": [
+   "Upper back",
+   "Lats"
+  ],
+  "secondary": [
+   "Biceps",
+   "Rear delts",
+   "Lower back"
+  ]
+ },
+ "bi_pendulum-squat": {
+  "src": "fortis",
+  "title": "Pendulum Squat",
+  "frames": [],
+  "steps": [
+   "Step into the machine with your back against the pad and shoulders under the pads.",
+   "Place your feet in the middle of the platform, about hip width.",
+   "Release the safety and squat down as deep as you can control.",
+   "Keep your back flat against the pad.",
+   "Push through your feet to return to the top."
+  ],
+  "primary": [
+   "Quads"
+  ],
+  "secondary": [
+   "Glutes"
+  ]
+ },
+ "bi_pistol-squat": {
+  "src": "fortis",
+  "title": "Pistol Squat",
+  "frames": [],
+  "steps": [
+   "Stand on one leg with the other leg held straight out in front.",
+   "Reach your arms forward for balance.",
+   "Sit down slowly on the standing leg as low as you can.",
+   "Keep your heel down and knee over your toes.",
+   "Drive back up to standing, then switch legs."
+  ],
+  "primary": [
+   "Quads"
+  ],
+  "secondary": [
+   "Glutes",
+   "Core"
+  ]
+ },
+ "bi_plank": {
+  "src": "fortis",
+  "title": "Plank",
+  "frames": [],
+  "steps": [
+   "Rest on your forearms with elbows under your shoulders.",
+   "Step your feet back so your body forms a straight line.",
+   "Brace your core and squeeze your glutes.",
+   "Don't let your hips sag or pike up.",
+   "Breathe steadily and hold for time."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Core",
+   "Shoulders",
+   "Glutes"
+  ]
+ },
+ "bi_power-clean": {
+  "src": "fortis",
+  "title": "Power Clean",
+  "frames": [],
+  "steps": [
+   "Start with the bar over your mid-foot, hands just outside your legs, back flat.",
+   "Lift the bar off the floor by pushing through your legs.",
+   "When the bar passes your knees, extend your hips explosively.",
+   "Pull yourself under and catch the bar on your shoulders in a quarter squat.",
+   "Stand up tall, then lower the bar under control."
+  ],
+  "primary": [
+   "Glutes",
+   "Quads"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Traps",
+   "Shoulders"
+  ]
+ },
  "bi_preacher-curl-ez-bar": {
   "src": "0239",
   "title": "Preacher Curl: Barbell",
@@ -1041,9 +2231,8 @@
    "/demos/0239-1.webp"
   ],
   "steps": [
-   "&nbsp;",
    "Adjust the seat of the bench so that your arms are level with the top of the bench.",
-   "Grasp the bar with palms facing up, shoulder width apart.",
+   "Grasp the bar with palms facing up, shoulder width apart.",
    "Picking up the bar, rest your arms against the bench and extend them fully.",
    "Keeping your arms on the bench at all times, curl the bar up towards your head.",
    "Pause for a moment and then lower the bar back to starting position.",
@@ -1064,9 +2253,11 @@
    "/demos/0236-1.webp"
   ],
   "steps": [
-   "A Preacher Curl uses a special bench to support the triceps and isolate the biceps to build the arms. This version of the exercises is a machine exercise. This is a good exercise for beginners.",
-   "Adjust the seat of the bench so your arms are level with the top of the bench. Rest your arms against the bench and extend them fully. Grasp the bar underhand (palms facing up) and pull it towards your head. Pause for a moment and then lower the bar back to starting position.",
-   "Note: Perform this exercise in a slow controlled manner for best results. Read the instructions on the machine before performing this exercise."
+   "Adjust the seat of the bench so your arms are level with the top of the bench.",
+   "Rest your arms against the bench and extend them fully.",
+   "Grasp the bar underhand (palms facing up) and pull it towards your head.",
+   "Pause for a moment and then lower the bar back to starting position.",
+   "Note: Perform this exercise in a slow controlled manner for best results. Read the instructions on the machine before performing this exercise."
   ],
   "primary": [
    "Biceps brachii"
@@ -1088,14 +2279,34 @@
    "Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement.",
    "After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.",
    "Repeat this motion.",
-   "<h3> Tip</h3>",
-   "Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar."
+   "Concentrate on squeezing the back muscles once you reach the full contracted position.",
+   "The upper torso should remain stationary as it moves through space and only the arms should move.",
+   "The forearms should do no other work other than hold the bar."
   ],
   "primary": [
    "Latissimus dorsi"
   ],
   "secondary": [
    "Biceps brachii"
+  ]
+ },
+ "bi_pull-up-assisted": {
+  "src": "fortis",
+  "title": "Pull Up (Assisted)",
+  "frames": [],
+  "steps": [
+   "Pick the assist weight: more weight means more help.",
+   "Kneel or stand on the platform and grip the handles palms forward, a bit wider than shoulders.",
+   "Pull yourself up until your chin is above the handles.",
+   "Squeeze your back at the top.",
+   "Lower slowly until your arms are straight."
+  ],
+  "primary": [
+   "Lats"
+  ],
+  "secondary": [
+   "Biceps",
+   "Upper back"
   ]
  },
  "bi_pullover-dumbbell": {
@@ -1119,6 +2330,26 @@
    "Triceps brachii",
    "Latissimus dorsi",
    "Deltoid"
+  ]
+ },
+ "bi_push-press": {
+  "src": "fortis",
+  "title": "Push Press",
+  "frames": [],
+  "steps": [
+   "Hold the bar in the front rack at your collarbones, hands just outside shoulders.",
+   "Dip a few inches by bending your knees, torso upright.",
+   "Drive up through your legs and use that momentum to press the bar overhead.",
+   "Lock out with the bar over your mid-foot.",
+   "Lower the bar back to your collarbones, absorbing it with your legs."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Triceps",
+   "Quads",
+   "Core"
   ]
  },
  "bi_push-up": {
@@ -1145,6 +2376,45 @@
    "Deltoid"
   ]
  },
+ "bi_rack-pull": {
+  "src": "fortis",
+  "title": "Rack Pull",
+  "frames": [],
+  "steps": [
+   "Set the bar on the rack pins or blocks at about knee height.",
+   "Stand close with feet hip width and grip just outside your legs.",
+   "Hinge with a flat back, chest up and shoulders over the bar.",
+   "Drive your hips forward to stand tall with the bar.",
+   "Lower it back to the pins under control."
+  ],
+  "primary": [
+   "Lower back",
+   "Glutes"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Traps",
+   "Forearms"
+  ]
+ },
+ "bi_reverse-curl-ez-bar": {
+  "src": "fortis",
+  "title": "Reverse Curl (EZ Bar)",
+  "frames": [],
+  "steps": [
+   "Hold an EZ bar with an overhand grip, hands about shoulder width.",
+   "Stand tall with your elbows at your sides.",
+   "Curl the bar up while keeping your wrists straight.",
+   "Pause near your shoulders.",
+   "Lower slowly until your arms are straight."
+  ],
+  "primary": [
+   "Forearms"
+  ],
+  "secondary": [
+   "Biceps"
+  ]
+ },
  "bi_reverse-fly-dumbbell": {
   "src": "0032",
   "title": "Bent Over Rear Deltoid Raise With Head On Bench",
@@ -1164,6 +2434,25 @@
   ],
   "secondary": []
  },
+ "bi_reverse-fly-machine": {
+  "src": "fortis",
+  "title": "Reverse Fly (Machine)",
+  "frames": [],
+  "steps": [
+   "Sit facing the pad with the handles set at shoulder height.",
+   "Grab the handles with your arms straight in front of you.",
+   "Sweep your arms back and out until they are in line with your body.",
+   "Squeeze your shoulder blades together briefly.",
+   "Return slowly to the start."
+  ],
+  "primary": [
+   "Rear delts"
+  ],
+  "secondary": [
+   "Upper back",
+   "Traps"
+  ]
+ },
  "bi_reverse-lunge-barbell": {
   "src": "0128",
   "title": "Lunges: Barbell (Rear)",
@@ -1176,7 +2465,7 @@
    "Lift the barbell of of the rack and onto your shoulders, gripping the bar slightly wider than shoulder width apart.",
    "Stand with your feet approximately 8 inches apart with your toes pointing forward.",
    "Slowly take a step backward with your right leg.",
-   "Keeping your abs drawn in and your upper body straight, lower your body until your left knee is almost on the ground. You may choose to place a mat or towel under your knee.",
+   "Keeping your abs drawn in and your upper body straight, lower your body until your left knee is almost on the ground. You may choose to place a mat or towel under your knee.",
    "Hold for a moment and then return to starting position."
   ],
   "primary": [
@@ -1189,6 +2478,22 @@
    "Glutaeus maximus",
    "Ischiocrural muscles"
   ]
+ },
+ "bi_reverse-wrist-curl": {
+  "src": "fortis",
+  "title": "Reverse Wrist Curl",
+  "frames": [],
+  "steps": [
+   "Sit holding a dumbbell in each hand, palms down, forearms on your thighs.",
+   "Let your wrists hang over your knees.",
+   "Lift the back of your hands up toward you, moving only at the wrist.",
+   "Pause at the top.",
+   "Lower slowly."
+  ],
+  "primary": [
+   "Forearms"
+  ],
+  "secondary": []
  },
  "bi_romanian-deadlift-barbell": {
   "src": "0118",
@@ -1213,6 +2518,123 @@
    "Soleus",
    "Quadriceps",
    "Glutaeus maximus"
+  ]
+ },
+ "bi_romanian-deadlift-dumbbell": {
+  "src": "fortis",
+  "title": "Romanian Deadlift (Dumbbell)",
+  "frames": [],
+  "steps": [
+   "Stand holding a dumbbell in each hand in front of your thighs.",
+   "Soften your knees and push your hips back.",
+   "Slide the dumbbells down your legs until you feel a strong hamstring stretch.",
+   "Keep your back flat throughout.",
+   "Drive your hips forward to stand tall."
+  ],
+  "primary": [
+   "Hamstrings"
+  ],
+  "secondary": [
+   "Glutes",
+   "Lower back"
+  ]
+ },
+ "bi_row-machine": {
+  "src": "fortis",
+  "title": "Row (Machine)",
+  "frames": [],
+  "steps": [
+   "Set the seat so the handles are at mid-chest height and your chest is on the pad.",
+   "Grab the handles with your arms fully extended.",
+   "Pull the handles toward you, driving your elbows back.",
+   "Squeeze your shoulder blades together at the end.",
+   "Let the handles return slowly until your arms are straight."
+  ],
+  "primary": [
+   "Upper back",
+   "Lats"
+  ],
+  "secondary": [
+   "Biceps",
+   "Rear delts"
+  ]
+ },
+ "bi_rowing-machine": {
+  "src": "fortis",
+  "title": "Rowing (Machine)",
+  "frames": [],
+  "steps": [
+   "Strap your feet in and grip the handle with straight arms.",
+   "Drive with your legs first, then lean back slightly.",
+   "Pull the handle to your lower ribs with your elbows back.",
+   "Return in reverse: arms, then body, then knees.",
+   "Keep a steady rhythm: about 1 count to drive and 2 to recover."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Back",
+   "Quads",
+   "Core"
+  ]
+ },
+ "bi_running": {
+  "src": "fortis",
+  "title": "Running",
+  "frames": [],
+  "steps": [
+   "Warm up with a few minutes of easy jogging.",
+   "Run tall with a slight forward lean.",
+   "Land lightly under your hips with short, quick steps.",
+   "Relax your shoulders and swing your arms forward and back.",
+   "Cool down with easy walking at the end."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Quads",
+   "Hamstrings",
+   "Calves"
+  ]
+ },
+ "bi_russian-twist": {
+  "src": "fortis",
+  "title": "Russian Twist",
+  "frames": [],
+  "steps": [
+   "Sit with knees bent and lean back slightly, back straight.",
+   "Hold your hands or a weight in front of your chest.",
+   "Lift your feet off the floor for a harder version.",
+   "Rotate your torso to one side, then the other.",
+   "Move with control, not momentum."
+  ],
+  "primary": [
+   "Obliques"
+  ],
+  "secondary": [
+   "Abs"
+  ]
+ },
+ "bi_seal-row": {
+  "src": "fortis",
+  "title": "Seal Row",
+  "frames": [],
+  "steps": [
+   "Lie face down on a high, flat bench with the barbell underneath.",
+   "Grip the bar a little wider than shoulder width, arms straight.",
+   "Row the bar up to the underside of the bench.",
+   "Keep your chest on the bench without kicking your legs.",
+   "Lower slowly to a full stretch."
+  ],
+  "primary": [
+   "Upper back",
+   "Lats"
+  ],
+  "secondary": [
+   "Rear delts",
+   "Biceps"
   ]
  },
  "bi_seated-cable-row": {
@@ -1276,6 +2698,42 @@
   ],
   "secondary": []
  },
+ "bi_seated-overhead-press-dumbbell": {
+  "src": "fortis",
+  "title": "Seated Overhead Press (Dumbbell)",
+  "frames": [],
+  "steps": [
+   "Sit on a bench with an upright back pad and a dumbbell in each hand at shoulder height.",
+   "Keep your feet flat and your back against the pad.",
+   "Press the dumbbells up until your arms are straight above your head.",
+   "Pause briefly at the top.",
+   "Lower slowly back to shoulder height."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Triceps"
+  ]
+ },
+ "bi_shoulder-press-machine": {
+  "src": "fortis",
+  "title": "Shoulder Press (Machine)",
+  "frames": [],
+  "steps": [
+   "Set the seat so the handles start at shoulder height.",
+   "Sit with your back against the pad and grab the handles.",
+   "Press up until your arms are almost straight, without locking out hard.",
+   "Pause briefly.",
+   "Lower the handles back to shoulder height under control."
+  ],
+  "primary": [
+   "Shoulders"
+  ],
+  "secondary": [
+   "Triceps"
+  ]
+ },
  "bi_shrug-barbell": {
   "src": "0030",
   "title": "Barbell Shrugs",
@@ -1333,6 +2791,61 @@
   ],
   "secondary": []
  },
+ "bi_single-arm-row-dumbbell": {
+  "src": "fortis",
+  "title": "Single Arm Row (Dumbbell)",
+  "frames": [],
+  "steps": [
+   "Place one knee and the same-side hand on a flat bench, back flat.",
+   "Hold a dumbbell in the other hand with your arm straight.",
+   "Row the dumbbell toward your hip, keeping your elbow close to your body.",
+   "Pause at the top without twisting your torso.",
+   "Lower under control, finish the set, then switch sides."
+  ],
+  "primary": [
+   "Lats"
+  ],
+  "secondary": [
+   "Upper back",
+   "Biceps",
+   "Rear delts"
+  ]
+ },
+ "bi_single-leg-calf-raise": {
+  "src": "fortis",
+  "title": "Single Leg Calf Raise",
+  "frames": [],
+  "steps": [
+   "Stand on one foot on the edge of a step, holding something for balance.",
+   "Let your heel drop below the step for a stretch.",
+   "Rise up onto the ball of your foot as high as you can.",
+   "Pause at the top.",
+   "Lower slowly, finish the set, then switch legs."
+  ],
+  "primary": [
+   "Calves"
+  ],
+  "secondary": []
+ },
+ "bi_single-leg-romanian-deadlift": {
+  "src": "fortis",
+  "title": "Single Leg Romanian Deadlift",
+  "frames": [],
+  "steps": [
+   "Stand on one leg holding a dumbbell in the opposite hand.",
+   "Hinge forward while your free leg extends straight back.",
+   "Lower until your torso is almost parallel to the floor, back flat.",
+   "Keep your hips square to the floor.",
+   "Return to standing, finish the set, then switch sides."
+  ],
+  "primary": [
+   "Hamstrings"
+  ],
+  "secondary": [
+   "Glutes",
+   "Core"
+  ]
+ },
  "bi_sissy-squat": {
   "src": "0158",
   "title": "Weighted Sissy Squat with Weight Plate",
@@ -1341,16 +2854,33 @@
    "/demos/0158-1.webp"
   ],
   "steps": [
-   "Don't let the name of this exercise fool you, it is a an assisted squat which effectively works the quadriceps (leg muscles).",
    "Grasp a weight rack or bar for support with one arm and hold a free weight plate across your chest with your other hand.",
    "With your abs drawn in, squat down lowering your body to the floor until your knees are almost fully flexed.",
    "Return to the starting position.",
-   "Note: Keep your feet placed firmly on the floor throughout this exercise."
+   "Note: Keep your feet placed firmly on the floor throughout this exercise."
   ],
   "primary": [
    "Quadriceps"
   ],
   "secondary": []
+ },
+ "bi_sit-up": {
+  "src": "fortis",
+  "title": "Sit Up",
+  "frames": [],
+  "steps": [
+   "Lie on your back with knees bent and feet flat, anchored if needed.",
+   "Cross your arms over your chest or touch your ears lightly.",
+   "Curl your torso up until your chest is near your knees.",
+   "Lower back down under control.",
+   "Don't pull on your neck."
+  ],
+  "primary": [
+   "Abs"
+  ],
+  "secondary": [
+   "Hip flexors"
+  ]
  },
  "bi_skullcrusher-dumbbell": {
   "src": "0184",
@@ -1392,6 +2922,47 @@
    "Pectoralis major"
   ]
  },
+ "bi_sled-push": {
+  "src": "fortis",
+  "title": "Sled Push",
+  "frames": [],
+  "steps": [
+   "Grip the sled poles with straight or slightly bent arms.",
+   "Lean forward so your body is at about 45°.",
+   "Drive the sled forward with short, powerful steps.",
+   "Push through the balls of your feet and keep your back flat.",
+   "Keep going for the set distance."
+  ],
+  "primary": [
+   "Quads",
+   "Glutes"
+  ],
+  "secondary": [
+   "Calves",
+   "Core"
+  ]
+ },
+ "bi_snatch": {
+  "src": "fortis",
+  "title": "Snatch",
+  "frames": [],
+  "steps": [
+   "Take a wide grip with the bar over your mid-foot and a flat back.",
+   "Lift the bar off the floor, keeping it close to your body.",
+   "Extend your hips explosively as the bar reaches your upper thighs.",
+   "Pull yourself under and catch the bar overhead in a squat, arms locked.",
+   "Stand up with the bar overhead, then lower it safely."
+  ],
+  "primary": [
+   "Glutes",
+   "Quads"
+  ],
+  "secondary": [
+   "Shoulders",
+   "Traps",
+   "Hamstrings"
+  ]
+ },
  "bi_spider-curl": {
   "src": "0245",
   "title": "Spider Curl with Barbell",
@@ -1400,7 +2971,6 @@
    "/demos/0245-1.webp"
   ],
   "steps": [
-   "This exercise uses the straight side of a Preacher Curl bench to increase the range of motion of the exercise.",
    "Turn a Preacher Curl bench around so you are leaning against the angled side.",
    "Grasp a barbell with palms up, approximately 6 inches apart.",
    "Leaning against the bench, lower the bar along the flat side of the bench fully extending your arms.",
@@ -1421,7 +2991,6 @@
    "/demos/0122-1.webp"
   ],
   "steps": [
-   "This is an exercise for leg strengthening, mainly the quadriceps.",
    "Lifting a barbell off of a weight rack, position it on your shoulders.",
    "Place your feet slightly wider than shoulder width apart with your knees and toes pointed slightly outward.",
    "Drawing your abs in descend slowly by bending at the knees and hips as if you are sitting down (squatting).",
@@ -1443,13 +3012,14 @@
    "/demos/0124-1.webp"
   ],
   "steps": [
-   "This exercise uses the Smith Machine to work the Quadriceps, Hamstrings, Calves and Glutes. A great overall exercise for the lower body. There are many variations on the squat, this is the original version using a Smith Machine for better flow of movement.",
+   "A great overall exercise for the lower body.",
+   "There are many variations on the squat, this is the original version using a Smith Machine for better flow of movement.",
    "Set the height of the barbell to shoulder height.",
    "Place your feet slightly wider than shoulder width apart with your knees and toes pointed slightly outward.",
    "Drawing your abs in descend slowly by bending at the knees and hips as if you are sitting down (squatting).",
-   "Lower yourself as far as you can control without letting your body shift over your toes (this will cause you to loose balance).",
+   "Lower yourself as far as you can control without letting your body shift over your toes (this will cause you to loose balance).",
    "Pause in the downward squatting position and slowly return upright to the starting position.",
-   "If needed, a pad on the bar or towel on your shoulders can help improve your grip and the reduce the discomfort of the bar against your back. First practice the squat without any weight to allow yourself to become comfortable with the movements."
+   "If needed, a pad on the bar or towel on your shoulders can help improve your grip and the reduce the discomfort of the bar against your back. First practice the squat without any weight to allow yourself to become comfortable with the movements."
   ],
   "primary": [
    "Quadriceps"
@@ -1461,6 +3031,26 @@
    "Ischiocrural muscles"
   ]
  },
+ "bi_stair-climber": {
+  "src": "fortis",
+  "title": "Stair Climber",
+  "frames": [],
+  "steps": [
+   "Step on and start at a slow speed.",
+   "Stand upright and hold the rails only lightly for balance.",
+   "Step with your whole foot on each stair.",
+   "Increase the speed when you're warm.",
+   "Slow down gradually before stepping off."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Glutes",
+   "Quads",
+   "Calves"
+  ]
+ },
  "bi_standing-calf-raise": {
   "src": "0282",
   "title": "Standing Calf Raises using Machine",
@@ -1469,7 +3059,6 @@
    "/demos/0282-1.webp"
   ],
   "steps": [
-   "This exercise uses a machine to allow for proper form.",
    "Stand with your toes on the footpad of the machine and adjust your shoulders under the upper pads.",
    "Raise up on the balls of your feet, lifting your heels off the pad.",
    "Hold for a moment and then return to the starting position."
@@ -1493,7 +3082,7 @@
    "With your left leg, step up on the bench, and follow by stepping up with your right leg.",
    "Step down with your left leg and then your right leg.",
    "Repeat starting with your right leg.",
-   "Note: Use a lighter weight until you are used to the motion of this exercise."
+   "Note: Use a lighter weight until you are used to the motion of this exercise."
   ],
   "primary": [
    "Quadriceps"
@@ -1502,6 +3091,25 @@
    "Gastrocnemius",
    "Soleus",
    "Ischiocrural muscles"
+  ]
+ },
+ "bi_stiff-leg-deadlift": {
+  "src": "fortis",
+  "title": "Stiff Leg Deadlift",
+  "frames": [],
+  "steps": [
+   "Stand holding a barbell at hip height with an overhand grip.",
+   "Keep your legs nearly straight with only a slight knee bend.",
+   "Hinge at the hips and lower the bar toward the floor with a flat back.",
+   "Go as low as your hamstrings allow without rounding.",
+   "Squeeze your glutes to return to standing."
+  ],
+  "primary": [
+   "Hamstrings"
+  ],
+  "secondary": [
+   "Glutes",
+   "Lower back"
   ]
  },
  "bi_straight-arm-pulldown": {
@@ -1522,6 +3130,47 @@
   ],
   "secondary": [
    "Triceps brachii"
+  ]
+ },
+ "bi_sumo-deadlift": {
+  "src": "fortis",
+  "title": "Sumo Deadlift",
+  "frames": [],
+  "steps": [
+   "Take a wide stance with toes turned out and shins close to the bar.",
+   "Grip the bar inside your knees with straight arms.",
+   "Push your knees out, lift your chest and brace your core.",
+   "Drive through your feet and stand up, keeping the bar close to your body.",
+   "Lock out with your glutes, then lower the bar under control."
+  ],
+  "primary": [
+   "Glutes",
+   "Quads"
+  ],
+  "secondary": [
+   "Hamstrings",
+   "Inner thighs",
+   "Lower back"
+  ]
+ },
+ "bi_swimming": {
+  "src": "fortis",
+  "title": "Swimming",
+  "frames": [],
+  "steps": [
+   "Warm up with a few easy lengths.",
+   "Keep your body long and flat near the surface.",
+   "Breathe out steadily underwater and breathe in when you turn your head.",
+   "Pull with your arms and kick from the hips.",
+   "Cool down with easy lengths."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Back",
+   "Shoulders",
+   "Core"
   ]
  },
  "bi_t-bar-row": {
@@ -1546,6 +3195,46 @@
    "Deltoid"
   ]
  },
+ "bi_thruster-barbell": {
+  "src": "fortis",
+  "title": "Thruster (Barbell)",
+  "frames": [],
+  "steps": [
+   "Hold the bar in the front rack at your shoulders.",
+   "Squat down with your chest up and elbows high.",
+   "Drive up out of the squat explosively.",
+   "Use that momentum to press the bar overhead in one movement.",
+   "Lower the bar back to your shoulders as you go into the next squat."
+  ],
+  "primary": [
+   "Quads",
+   "Shoulders"
+  ],
+  "secondary": [
+   "Glutes",
+   "Triceps",
+   "Core"
+  ]
+ },
+ "bi_treadmill": {
+  "src": "fortis",
+  "title": "Treadmill",
+  "frames": [],
+  "steps": [
+   "Step on and clip the safety key to your clothing.",
+   "Start walking at a slow speed, then increase gradually.",
+   "Stay near the front of the belt without holding the rails.",
+   "Add incline or speed for intervals if you like.",
+   "Slow down gradually before stepping off."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Quads",
+   "Calves"
+  ]
+ },
  "bi_triceps-dip": {
   "src": "0172",
   "title": "Triceps Dips: Body Weight",
@@ -1557,7 +3246,7 @@
    "Grasp a set of parallel bars and push yourself up to the starting position.",
    "Keeping your elbows close to your body, lower yourself down until your triceps are parallel to the floor.",
    "Slowly raise yourself back to the starting position.",
-   "Note: Keep your abs drawn in and your body straight during this exercise."
+   "Note: Keep your abs drawn in and your body straight during this exercise."
   ],
   "primary": [
    "Triceps brachii"
@@ -1575,9 +3264,11 @@
    "/demos/0210-1.webp"
   ],
   "steps": [
-   "Name: This exercise uses a machine to insure proper range of motion. This is a good exercise for beginners and people rehabilitating from injury.",
-   "Adjust the seat height of the machine so your upper arms and elbows lie flat on the pad. Draw your abs in and sit upright with your back straight. With your arms fully extended grasp the handles and pull them towards your body. Hold for a moment and then slowly return to the starting position.",
-   "Note: Stay seated and keep your feet firmly on the floor throughout this exercise."
+   "Adjust the seat height of the machine so your upper arms and elbows lie flat on the pad.",
+   "Draw your abs in and sit upright with your back straight.",
+   "With your arms fully extended grasp the handles and pull them towards your body.",
+   "Hold for a moment and then slowly return to the starting position.",
+   "Note: Stay seated and keep your feet firmly on the floor throughout this exercise."
   ],
   "primary": [
    "Triceps brachii"
@@ -1613,11 +3304,11 @@
   ],
   "steps": [
    "Stand in front of a cable machine and attach a short bar to a high pulley.",
-   "Grasp the handle with your palms facing down.",
+   "Grasp the handle with your palms facing down.",
    "Draw your abs in and keep your back straight.",
    "Keeping your elbows at your side push the handle down towards your thighs.",
    "Pause for a moment and then return to the starting position.",
-   "Note: You may want to stager one foot in front of the other for a better stance."
+   "Note: You may want to stager one foot in front of the other for a better stance."
   ],
   "primary": [
    "Triceps brachii"
@@ -1637,12 +3328,32 @@
    "Draw your abs in and keep your back straight.",
    "Keeping your elbows at your side push the rope down towards your thighs, if possible “split” the rope apart at the bottom.",
    "Pause for a moment and then return to the starting position.",
-   "Note: You may want to stager one foot in front of the other for a better stance."
+   "Note: You may want to stager one foot in front of the other for a better stance."
   ],
   "primary": [
    "Triceps brachii"
   ],
   "secondary": []
+ },
+ "bi_turkish-get-up": {
+  "src": "fortis",
+  "title": "Turkish Get Up",
+  "frames": [],
+  "steps": [
+   "Lie on your back holding a kettlebell straight up in one hand, same-side knee bent.",
+   "Roll onto your opposite elbow, then your hand, keeping your eyes on the bell.",
+   "Lift your hips and sweep your straight leg under you into a kneeling position.",
+   "Stand up from the kneel with the bell locked out overhead.",
+   "Reverse every step slowly to lie back down, then switch sides."
+  ],
+  "primary": [
+   "Core",
+   "Shoulders"
+  ],
+  "secondary": [
+   "Glutes",
+   "Quads"
+  ]
  },
  "bi_upright-row-barbell": {
   "src": "0014",
@@ -1665,6 +3376,25 @@
   "secondary": [
    "Biceps brachii",
    "Upper back"
+  ]
+ },
+ "bi_walking": {
+  "src": "fortis",
+  "title": "Walking",
+  "frames": [],
+  "steps": [
+   "Stand tall with your shoulders relaxed.",
+   "Land on your heel and roll through to your toes.",
+   "Swing your arms naturally.",
+   "Walk at a pace where you can still talk.",
+   "Pick up the pace or add hills to make it harder."
+  ],
+  "primary": [
+   "Cardio"
+  ],
+  "secondary": [
+   "Calves",
+   "Glutes"
   ]
  },
  "bi_walking-lunge": {
@@ -1691,5 +3421,40 @@
    "Gastrocnemius",
    "Soleus"
   ]
+ },
+ "bi_woodchopper-cable": {
+  "src": "fortis",
+  "title": "Woodchopper (Cable)",
+  "frames": [],
+  "steps": [
+   "Set a handle on a high pulley and stand side-on to the machine.",
+   "Grab the handle with both hands above your shoulder.",
+   "Pull it down and across your body toward the opposite hip, rotating your torso.",
+   "Pivot your back foot as you turn.",
+   "Return slowly, finish the set, then switch sides."
+  ],
+  "primary": [
+   "Obliques"
+  ],
+  "secondary": [
+   "Abs",
+   "Shoulders"
+  ]
+ },
+ "bi_wrist-curl-barbell": {
+  "src": "fortis",
+  "title": "Wrist Curl (Barbell)",
+  "frames": [],
+  "steps": [
+   "Sit holding a barbell with an underhand grip, forearms resting on your thighs.",
+   "Let your wrists hang just past your knees.",
+   "Let the bar roll down toward your fingertips.",
+   "Curl your wrists up as high as you can.",
+   "Lower slowly and repeat."
+  ],
+  "primary": [
+   "Forearms"
+  ],
+  "secondary": []
  }
 }
