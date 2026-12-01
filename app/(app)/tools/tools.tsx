@@ -24,8 +24,8 @@ export function Tools() {
       <section className="receipt rounded-xl border px-5 py-7">
         <p className="mono-label">Plate calculator</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="space-y-1"><Label>Target ({unit})</Label><Input inputMode="decimal" value={target} onChange={(e) => setTarget(cleanDecimalInput(e.target.value, 6))} /></div>
-          <div className="space-y-1"><Label>Bar ({unit})</Label><Input inputMode="decimal" value={bar} onChange={(e) => setBar(cleanDecimalInput(e.target.value, 6))} /></div>
+          <div className="space-y-1"><Label htmlFor="tool-target">Target ({unit})</Label><Input id="tool-target" inputMode="decimal" value={target} onChange={(e) => setTarget(cleanDecimalInput(e.target.value, 6))} /></div>
+          <div className="space-y-1"><Label htmlFor="tool-bar">Bar ({unit})</Label><Input id="tool-bar" inputMode="decimal" value={bar} onChange={(e) => setBar(cleanDecimalInput(e.target.value, 6))} /></div>
         </div>
         <div className="my-6 flex h-28 items-center justify-center gap-0.5" aria-label="Barbell diagram">
           <div className="h-2 w-10 rounded-l bg-muted-foreground/50" />
@@ -40,8 +40,8 @@ export function Tools() {
       <section className="receipt rounded-xl border px-5 py-7">
         <p className="mono-label">1RM calculator · Epley</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="space-y-1"><Label>Weight ({unit})</Label><Input inputMode="decimal" value={w} onChange={(e) => setW(cleanDecimalInput(e.target.value, 6))} /></div>
-          <div className="space-y-1"><Label>Reps</Label><Input inputMode="numeric" value={r} onChange={(e) => setR(cleanIntInput(e.target.value, 3))} /></div>
+          <div className="space-y-1"><Label htmlFor="tool-weight">Weight ({unit})</Label><Input id="tool-weight" inputMode="decimal" value={w} onChange={(e) => setW(cleanDecimalInput(e.target.value, 6))} /></div>
+          <div className="space-y-1"><Label htmlFor="tool-reps">Reps</Label><Input id="tool-reps" inputMode="numeric" value={r} onChange={(e) => setR(cleanIntInput(e.target.value, 3))} /></div>
         </div>
         <p className="mono-label mt-6">Estimated 1RM</p>
         <p className="text-4xl font-semibold tabular-nums">{round(max, 1)} <span className="text-base text-muted-foreground">{unit}</span></p>
