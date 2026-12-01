@@ -11,8 +11,9 @@ const watchUrl = (v: FormVideo) => v.vertical ? `https://www.youtube.com/shorts/
 /** Muted, inline, only ever built after an explicit tap, so background audio (YouTube Music etc.) is never interrupted. */
 export const embedUrl = (id: string) =>
   `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist=${id}`;
+/** Plain YouTube search (no API key). Used for custom exercises, which have no curated list. */
 export const searchUrl = (name: string) =>
-  `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name} proper form`)}&sp=EgIYAQ%253D%253D`;
+  `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name.trim()} exercise form shorts`)}`;
 
 export function Thumb({ v, online }: { v: FormVideo; online: boolean }) {
   const [src, setSrc] = useState(`https://i.ytimg.com/vi/${v.videoId}/${v.vertical ? "oardefault" : "hqdefault"}.jpg`);
@@ -40,9 +41,13 @@ export function FormVideos({ exerciseId, name, custom = false }: { exerciseId: s
   if (videos.length === 0) {
     if (!custom) return null;
     return (
-      <a href={searchUrl(name)} target="_blank" rel="noreferrer" className="flex h-11 items-center justify-center rounded-lg border border-dashed text-sm hover:bg-muted/60" data-testid="form-videos-search">
-        Search form videos on YouTube ↗
-      </a>
+      <section data-testid="form-videos-empty">
+        <p className="mono-label mb-2">Form videos</p>
+        <a href={searchUrl(name)} target="_blank" rel="noopener noreferrer" className="flex h-11 items-center justify-center gap-2 rounded-lg border text-sm font-medium hover:bg-muted/60 active:bg-muted" data-testid="form-videos-search">
+          Find form videos on YouTube <span aria-hidden>↗</span>
+        </a>
+        <p className="mt-1.5 text-xs text-muted-foreground">Opens a YouTube search for “{name.trim()}” form Shorts.</p>
+      </section>
     );
   }
   const cur = videos.find((v) => v.videoId === playing);

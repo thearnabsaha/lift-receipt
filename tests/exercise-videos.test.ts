@@ -47,3 +47,10 @@ test("Shorts are listed before long-form videos", () => {
     if (firstLong >= 0) assert.ok(vs.slice(firstLong).every((v) => !v.vertical), `${k} order`);
   }
 });
+
+test("custom exercises get a YouTube search link (no API key)", async () => {
+  const { searchUrl } = await import("../components/form-videos");
+  const u = new URL(searchUrl(" Zercher Squat "));
+  assert.equal(u.origin + u.pathname, "https://www.youtube.com/results");
+  assert.equal(u.searchParams.get("search_query"), "Zercher Squat exercise form shorts");
+});
