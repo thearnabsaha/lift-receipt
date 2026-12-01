@@ -32,8 +32,16 @@ export async function saveRoutineAction(id: string | null, input: { name: string
 export async function deleteRoutineAction(id: string) {
   const u = await requireUser(); await svc.deleteRoutine(u.id, id); return done();
 }
-export async function createExerciseAction(d: { name: string; muscle: string; equipment: string; instructions?: string }) {
-  const u = await requireUser(); const e = await svc.createExercise(u.id, d); done(); return e;
+type ExIn = { name: string; muscle: string; equipment: string; instructions?: string | null };
+const errMsg = (e: unknown, f: string) => (e instanceof Error && e.message ? e.message : f);
+/** Validation errors come back as { ok: false, error } (thrown messages are hidden in production). */
+export async function createExerciseAction(d: ExIn) {
+  const u = await requireUser();
+  try { const e = await svc.createExercise(u.id, d); done(); return { ok: true as const, exercise: e }; } catch (e) { return { ok: false as const, error: errMsg(e, "Could not create exercise") }; }
+}
+export async function updateExerciseAction(id: string, d: ExIn) {
+  const u = await requireUser();
+  try { const e = await svc.updateExercise(u.id, id, d); done(); return { ok: true as const, exercise: e }; } catch (e) { return { ok: false as const, error: errMsg(e, "Could not save exercise") }; }
 }
 export async function deleteExerciseAction(id: string) {
   const u = await requireUser(); await svc.deleteExercise(u.id, id); return done();

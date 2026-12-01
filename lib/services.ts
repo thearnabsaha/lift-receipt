@@ -15,6 +15,7 @@ import { suggestNext, type Session } from "./coach";
 import { planRoutine, normalizeConfig, describeConfig, type Plan, type ProgressionConfig } from "./progression";
 import { buildCalendar } from "./calendar";
 import { NOTE_MAX, validateStored } from "./measure";
+import { normalizeExerciseInput } from "./exercise-input";
 
 const { exercise, routine, workout, measurement, settings, apiKey, favoriteExercise, routineShare } = schema;
 const id = () => randomUUID();
@@ -104,13 +105,40 @@ export async function getExercise(userId: string, exerciseId: string) {
   const [e] = await db.select().from(exercise).where(and(eq(exercise.id, exerciseId), visible(userId)));
   return e ?? null;
 }
+async function nameTaken(userId: string, name: string, exceptId?: string) {
+  const rows = await db.select({ id: exercise.id }).from(exercise).where(and(visible(userId), ilike(exercise.name, name.replace(/[\\%_]/g, (c) => "\\" + c))));
+  return rows.some((r) => r.id !== exceptId);
+}
 export async function createExercise(userId: string, d: { name: string; muscle: string; equipment: string; instructions?: string | null }) {
-  const row = { id: id(), userId, name: d.name.trim(), muscle: d.muscle, equipment: d.equipment, instructions: d.instructions ?? null };
+  const n = normalizeExerciseInput(d);
+  if (!n.ok) throw new Error(n.error);
+  if (await nameTaken(userId, n.data.name)) throw new Error(`"${n.data.name}" already exists in your library`);
+  const row = { id: id(), userId, ...n.data };
   await db.insert(exercise).values(row);
   return row;
 }
+/** Edit a custom exercise; a rename is copied into past workouts and routines so history reads the same everywhere. */
+export async function updateExercise(userId: string, exerciseId: string, d: { name: string; muscle: string; equipment: string; instructions?: string | null }) {
+  const n = normalizeExerciseInput(d);
+  if (!n.ok) throw new Error(n.error);
+  const [cur] = await db.select().from(exercise).where(and(eq(exercise.id, exerciseId), eq(exercise.userId, userId)));
+  if (!cur) throw new Error("Only your own custom exercises can be edited");
+  if (cur.name !== n.data.name && await nameTaken(userId, n.data.name, exerciseId)) throw new Error(`"${n.data.name}" already exists in your library`);
+  await db.update(exercise).set(n.data).where(eq(exercise.id, exerciseId));
+  if (cur.name !== n.data.name) {
+    const has = sql`${workout.exercises} @> ${JSON.stringify([{ exerciseId }])}::jsonb`;
+    const rn = (exs: WorkoutExercise[]) => exs.map((e) => (e.exerciseId === exerciseId ? { ...e, name: n.data.name } : e));
+    for (const w of await db.select({ id: workout.id, exercises: workout.exercises }).from(workout).where(and(eq(workout.userId, userId), has)))
+      await db.update(workout).set({ exercises: rn(w.exercises) }).where(eq(workout.id, w.id));
+    const rhas = sql`${routine.exercises} @> ${JSON.stringify([{ exerciseId }])}::jsonb`;
+    for (const r of await db.select({ id: routine.id, exercises: routine.exercises }).from(routine).where(and(eq(routine.userId, userId), rhas)))
+      await db.update(routine).set({ exercises: rn(r.exercises) }).where(eq(routine.id, r.id));
+  }
+  return { ...cur, ...n.data };
+}
 export async function deleteExercise(userId: string, exerciseId: string) {
   await db.delete(exercise).where(and(eq(exercise.id, exerciseId), eq(exercise.userId, userId)));
+  await db.delete(favoriteExercise).where(and(eq(favoriteExercise.userId, userId), eq(favoriteExercise.exerciseId, exerciseId)));
 }
 /** Resolve by id, or by (case-insensitive) name; optionally create a custom exercise. */
 export async function resolveExercise(userId: string, ref: { exerciseId?: string; name?: string }, create = true) {
@@ -123,7 +151,7 @@ export async function resolveExercise(userId: string, ref: { exerciseId?: string
     if (e) return e;
     const [fuzzy] = await db.select().from(exercise).where(and(visible(userId), ilike(exercise.name, `${ref.name.trim()}%`))).orderBy(asc(sql`length(${exercise.name})`)).limit(1);
     if (fuzzy) return fuzzy;
-    if (create) return createExercise(userId, { name: ref.name, muscle: "Other", equipment: "Other" });
+    if (create) return createExercise(userId, { name: ref.name.slice(0, 80), muscle: "Other", equipment: "Other" });
   }
   throw new Error(`Exercise not found: ${ref.exerciseId ?? ref.name}`);
 }

@@ -5,7 +5,8 @@ import { favoriteIds, exerciseHistory, getExercise, getSettings, personalRecords
 import { toDisplay, round } from "@/lib/calc";
 import { StatStrip } from "@/components/app-shell";
 import { ExerciseCharts } from "./charts";
-import { DeleteExercise } from "./delete";
+import { DeleteExercise, EditExercise } from "./delete";
+import { localDateKey } from "@/lib/tz";
 import { FavoriteToggle } from "@/components/favorite-star";
 import { DemoBlock } from "@/components/exercise-demo";
 import { FormVideos } from "@/components/form-videos";
@@ -29,7 +30,7 @@ export default async function ExercisePage({ params }: PageProps<"/exercises/[id
       <div className="mt-3 mb-6 flex items-start gap-2">
         <div className="flex-1"><p className="mono-label">{ex.muscle} · {ex.equipment}</p><h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{ex.name}</h1></div>
         <FavoriteToggle id={ex.id} initial={favs.includes(ex.id)} />
-        {ex.userId && <DeleteExercise id={ex.id} />}
+        {ex.userId && <><EditExercise ex={{ id: ex.id, name: ex.name, muscle: ex.muscle, equipment: ex.equipment, instructions: ex.instructions }} /><DeleteExercise id={ex.id} name={ex.name} /></>}
       </div>
       {(demos as DemoIndex)[ex.id] && (
         <section className="mb-8" data-testid="exercise-demo">
@@ -38,14 +39,14 @@ export default async function ExercisePage({ params }: PageProps<"/exercises/[id
         </section>
       )}
       <div className="mb-8 empty:hidden"><FormVideos exerciseId={ex.id} name={ex.name} custom={!!ex.userId} /></div>
-      {ex.instructions && <p className="mb-6 text-sm text-muted-foreground">{ex.instructions}</p>}
+      {ex.instructions && <p className="mb-6 whitespace-pre-line rounded-xl border bg-card p-4 text-sm"><span className="mono-label mb-1 block text-[10px]">Your notes</span>{ex.instructions}</p>}
       <StatStrip items={[
         { label: "Max weight", value: rec ? d(rec.maxWeight) : "—", suffix: unit },
-        { label: "Best e1RM", value: rec ? round(d(rec.bestE1rm), 1) : "—", suffix: unit },
+        { label: "Est. 1RM", value: rec ? round(d(rec.bestE1rm), 1) : "—", suffix: unit },
         { label: "Best set vol", value: rec ? Math.round(d(rec.bestSetVolume)) : "—", suffix: unit },
         { label: "Sessions", value: hist.length },
       ]} />
-      <ExerciseCharts unit={unit} data={hist.map((h) => ({ date: h.date.toISOString().slice(0, 10), e1rm: round(d(h.bestE1rm), 1), max: d(h.maxWeight), volume: Math.round(d(h.volume)) }))} />
+      <ExerciseCharts unit={unit} data={hist.map((h) => ({ date: localDateKey(h.date, tz), e1rm: round(d(h.bestE1rm), 1), max: d(h.maxWeight), volume: Math.round(d(h.volume)) }))} />
       {rec && Object.keys(rec.repMaxes).length > 0 && (
         <section className="mt-8">
           <h2 className="mb-3 text-xl font-semibold">Rep records</h2>

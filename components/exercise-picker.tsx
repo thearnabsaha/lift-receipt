@@ -1,13 +1,15 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Check, Plus, Search } from "lucide-react";
 import { toast } from "sonner";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { normalizeExerciseInput, EX_NAME_MAX, EX_NOTES_MAX } from "@/lib/exercise-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MUSCLES, EQUIPMENT } from "@/lib/data/exercises";
-import { createExerciseAction } from "@/app/actions";
+import { createExerciseAction, updateExerciseAction } from "@/app/actions";
 import { cn } from "@/lib/utils";
 import { FavoriteStar, useFavoriteSet } from "@/components/favorite-star";
 
@@ -46,27 +48,44 @@ export function useExerciseFilter(list: ExerciseLite[], isFav?: (id: string) => 
   return { filtered, props: { q, setQ, muscle, setMuscle, equipment, setEquipment } };
 }
 
-export function CreateExerciseDialog({ trigger, onCreated, defaultName = "" }: { trigger: React.ReactNode; onCreated?: (e: ExerciseLite) => void; defaultName?: string }) {
+export function CreateExerciseDialog({ trigger, onCreated, defaultName = "", edit }: {
+  trigger: React.ReactNode; onCreated?: (e: ExerciseLite) => void; defaultName?: string;
+  /** edit an existing custom exercise instead of creating one */ edit?: { id: string; name: string; muscle: string; equipment: string; instructions: string | null };
+}) {
   const [open, setOpen] = useState(false);
-  const [name, setName] = useState(defaultName); const [muscle, setMuscle] = useState("Other"); const [equipment, setEquipment] = useState("Other");
+  const init = () => ({ name: edit?.name ?? defaultName, muscle: edit?.muscle ?? "Other", equipment: edit?.equipment ?? "Other", instructions: edit?.instructions ?? "" });
+  const [f, setF] = useState(init);
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const busyRef = useRef(false);
   return (
-    <Dialog open={open} onOpenChange={(o) => { setOpen(o); if (o) setName(defaultName); }}>
+    <Dialog open={open} onOpenChange={(o) => { if (busy) return; setOpen(o); if (o) { setF(init()); setErr(null); } }}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent>
-        <DialogHeader><DialogTitle>New exercise</DialogTitle></DialogHeader>
-        <form className="space-y-3" onSubmit={async (e) => {
-          e.preventDefault(); if (!name.trim()) return;
-          setBusy(true);
-          try { const ex = await createExerciseAction({ name, muscle, equipment }); toast.success("Exercise created"); onCreated?.(ex); setOpen(false); }
-          catch { toast.error("Could not create exercise"); } finally { setBusy(false); }
+      <DialogContent className="top-[calc(env(safe-area-inset-top)+0.75rem)] max-h-[calc(100dvh-env(safe-area-inset-top)-1.5rem)] translate-y-0 overflow-y-auto sm:top-1/2 sm:-translate-y-1/2" data-testid="exercise-form">
+        <DialogHeader><DialogTitle>{edit ? "Edit exercise" : "New exercise"}</DialogTitle><DialogDescription className="sr-only">Name, main muscle, equipment and optional notes.</DialogDescription></DialogHeader>
+        <form className="space-y-3" noValidate onSubmit={async (e) => {
+          e.preventDefault(); if (busyRef.current) return;
+          const n = normalizeExerciseInput(f); if (!n.ok) { setErr(n.error); return; }
+          busyRef.current = true; setBusy(true); setErr(null);
+          try {
+            const r = edit ? await updateExerciseAction(edit.id, n.data) : await createExerciseAction(n.data);
+            if (!r.ok) { setErr(r.error); return; }
+            toast.success(edit ? "Exercise saved" : "Exercise created"); onCreated?.(r.exercise); setOpen(false);
+          } catch { setErr(navigator.onLine ? "Could not save. Try again." : "You're offline. Connect to save the exercise."); }
+          finally { busyRef.current = false; setBusy(false); }
         }}>
-          <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Exercise name" />
+          <label className="grid gap-1"><span className="mono-label">Name</span>
+            <Input autoFocus aria-label="Exercise name" value={f.name} maxLength={EX_NAME_MAX} onChange={(e) => { setErr(null); setF({ ...f, name: e.target.value }); }} placeholder="e.g. Landmine Press" className="h-11 text-base" /></label>
           <div className="grid grid-cols-2 gap-2">
-            <Select value={muscle} onValueChange={setMuscle}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent>{MUSCLES.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent></Select>
-            <Select value={equipment} onValueChange={setEquipment}><SelectTrigger className="w-full"><SelectValue /></SelectTrigger><SelectContent>{EQUIPMENT.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}</SelectContent></Select>
+            <label className="grid gap-1"><span className="mono-label">Muscle</span>
+              <select aria-label="Muscle" value={f.muscle} onChange={(e) => setF({ ...f, muscle: e.target.value })} className="h-11 rounded-md border bg-background px-2 text-base">{MUSCLES.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
+            <label className="grid gap-1"><span className="mono-label">Equipment</span>
+              <select aria-label="Equipment" value={f.equipment} onChange={(e) => setF({ ...f, equipment: e.target.value })} className="h-11 rounded-md border bg-background px-2 text-base">{EQUIPMENT.map((m) => <option key={m} value={m}>{m}</option>)}</select></label>
           </div>
-          <Button type="submit" className="w-full" disabled={busy}>Save exercise</Button>
+          <label className="grid gap-1"><span className="mono-label">Notes / how to (optional)</span>
+            <Textarea aria-label="Notes" rows={3} maxLength={EX_NOTES_MAX} value={f.instructions} onChange={(e) => setF({ ...f, instructions: e.target.value })} placeholder="Cues, seat height, grip…" className="text-base" /></label>
+          {err && <p role="alert" className="text-sm text-destructive">{err}</p>}
+          <Button type="submit" className="h-11 w-full" disabled={busy}>{busy ? "Saving…" : edit ? "Save changes" : "Save exercise"}</Button>
         </form>
       </DialogContent>
     </Dialog>

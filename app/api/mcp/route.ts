@@ -82,6 +82,23 @@ const handler = createMcpHandler(
       inputSchema: z.object({ name: z.string().min(1), muscle: z.string().default("Other"), equipment: z.string().default("Other"), instructions: z.string().optional() }),
     }, async (a, ctx) => ok(await svc.createExercise(uid(ctx), a)));
 
+    server.registerTool("update_exercise", {
+      title: "Edit custom exercise", description: "Rename or change muscle / equipment / notes of one of the user's custom exercises (built-ins can't be edited). A rename also updates past workouts and routines.",
+      inputSchema: z.object({ exerciseId: z.string(), name: z.string().optional(), muscle: z.string().optional(), equipment: z.string().optional(), instructions: z.string().nullable().optional() }),
+    }, async (a, ctx) => {
+      const u = uid(ctx); const cur = await svc.getExercise(u, a.exerciseId);
+      if (!cur || !cur.userId) return { content: [{ type: "text" as const, text: "Custom exercise not found" }], isError: true };
+      return ok(await svc.updateExercise(u, cur.id, { name: a.name ?? cur.name, muscle: a.muscle ?? cur.muscle, equipment: a.equipment ?? cur.equipment, instructions: a.instructions !== undefined ? a.instructions : cur.instructions }));
+    });
+    server.registerTool("delete_exercise", {
+      title: "Delete custom exercise", description: "Remove one of the user's custom exercises from their library. Past workouts keep their sets.",
+      inputSchema: z.object({ exerciseId: z.string() }),
+    }, async (a, ctx) => {
+      const u = uid(ctx); const cur = await svc.getExercise(u, a.exerciseId);
+      if (!cur || !cur.userId) return { content: [{ type: "text" as const, text: "Custom exercise not found" }], isError: true };
+      await svc.deleteExercise(u, cur.id); return ok({ deleted: true, exerciseId: cur.id, name: cur.name });
+    });
+
     server.registerTool("list_routines", {
       title: "List routines", description: "List the user's workout routines (templates) with their exercises.",
       inputSchema: z.object({}),
