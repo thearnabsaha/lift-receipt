@@ -44,7 +44,7 @@ function TzRow({ value, onChange }: { value: string | null; onChange: (v: string
   );
 }
 
-export function SettingsClient({ settings, keys, mcpUrl, email, routines }: { routines: { id: string; name: string }[]; settings: { unit: "kg" | "lb"; timezoneOverride: string | null }; keys: Key[]; mcpUrl: string; email: string }) {
+export function SettingsClient({ settings, keys, mcpUrl, email, routines }: { routines: { id: string; name: string }[]; settings: { unit: "kg" | "lb"; lengthUnit: "cm" | "in"; timezoneOverride: string | null }; keys: Key[]; mcpUrl: string; email: string }) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const [s, setS] = useState(settings);
@@ -52,13 +52,17 @@ export function SettingsClient({ settings, keys, mcpUrl, email, routines }: { ro
   const soundSilent = usePref("soundSilent"); const vol = useVolume(); const idleH = useIdleHours();
   const [newKey, setNewKey] = useState<string | null>(null);
   const [keyName, setKeyName] = useState("Grok Bot");
-  const save = async (p: Partial<typeof s>) => { setS((x) => ({ ...x, ...p })); await updateSettingsAction(p); toast.success("Saved"); };
+  const save = async (p: Partial<typeof s>) => {
+    const prev = s; setS((x) => ({ ...x, ...p }));
+    try { await updateSettingsAction(p); toast.success("Saved"); router.refresh(); } catch { setS(prev); toast.error(navigator.onLine ? "Couldn't save that setting" : "You're offline. Settings need a connection."); }
+  };
   const copy = (t: string) => { navigator.clipboard.writeText(t); toast.success("Copied"); };
   return (
     <div className="space-y-8">
       <section><p className="mono-label mb-2">General</p>
         <div className="rounded-xl border bg-card">
           <Row title="Units" desc="Weights are stored in kg and converted for display."><Seg value={s.unit} options={[{ v: "kg", l: "kg" }, { v: "lb", l: "lb" }]} onChange={(unit) => save({ unit })} /></Row>
+          <Row title="Body measurements" desc="Tape measurements (waist, chest, arms…) in centimetres or inches."><Seg value={s.lengthUnit} options={[{ v: "cm", l: "cm" }, { v: "in", l: "in" }]} onChange={(lengthUnit) => save({ lengthUnit })} /></Row>
           <TzRow value={s.timezoneOverride} onChange={(timezoneOverride) => save({ timezoneOverride })} />
           <Row title="Theme"><Seg value={(theme ?? "system") as "light" | "dark" | "system"} options={[{ v: "light", l: "Light" }, { v: "dark", l: "Dark" }, { v: "system", l: "Auto" }]} onChange={setTheme} /></Row>
           <Row title="Show RPE column" desc="Rate of perceived exertion (1–10) in the workout logger. Saved on this device."><Switch checked={showRpe} onCheckedChange={(v) => setPref("showRpe", v)} /></Row>

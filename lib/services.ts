@@ -14,6 +14,7 @@ import { addWeeks, defaultTz, isValidTz, localDateKey, mondayOfTz } from "./tz";
 import { suggestNext, type Session } from "./coach";
 import { planRoutine, normalizeConfig, describeConfig, type Plan, type ProgressionConfig } from "./progression";
 import { buildCalendar } from "./calendar";
+import { NOTE_MAX, validateStored } from "./measure";
 
 const { exercise, routine, workout, measurement, settings, apiKey, favoriteExercise, routineShare } = schema;
 const id = () => randomUUID();
@@ -61,13 +62,15 @@ export const routineInputSchema = z.object({
 /** Deduped per request: the app layout and the page both need it. */
 export const getSettings = cache(async (userId: string) => {
   const [s] = await db.select().from(settings).where(eq(settings.userId, userId));
-  return s ?? { userId, unit: "kg", restSec: 120, autoRest: true, timezone: null as string | null, timezoneOverride: null as string | null };
+  return s ?? { userId, unit: "kg", lengthUnit: "cm", restSec: 120, autoRest: true, timezone: null as string | null, timezoneOverride: null as string | null };
 });
-export async function updateSettings(userId: string, patch: Partial<{ unit: string; restSec: number; autoRest: boolean; timezone: string | null; timezoneOverride: string | null }>) {
+export async function updateSettings(userId: string, patch: Partial<{ unit: string; lengthUnit: string; restSec: number; autoRest: boolean; timezone: string | null; timezoneOverride: string | null }>) {
   for (const k of ["timezone", "timezoneOverride"] as const) if (patch[k] != null && !isValidTz(patch[k])) throw new Error("Invalid time zone");
+  if (patch.unit !== undefined && patch.unit !== "kg" && patch.unit !== "lb") throw new Error("Unit must be kg or lb");
+  if (patch.lengthUnit !== undefined && patch.lengthUnit !== "cm" && patch.lengthUnit !== "in") throw new Error("Length unit must be cm or in");
   const cur = await getSettings(userId);
   const next = { ...cur, ...patch, userId };
-  await db.insert(settings).values(next).onConflictDoUpdate({ target: settings.userId, set: { unit: next.unit, restSec: next.restSec, autoRest: next.autoRest, timezone: next.timezone, timezoneOverride: next.timezoneOverride } });
+  await db.insert(settings).values(next).onConflictDoUpdate({ target: settings.userId, set: { unit: next.unit, lengthUnit: next.lengthUnit, restSec: next.restSec, autoRest: next.autoRest, timezone: next.timezone, timezoneOverride: next.timezoneOverride } });
   return next;
 }
 /** Store the device's detected IANA zone if it changed (silent background sync). */
@@ -306,11 +309,31 @@ export async function getStats(userId: string, tzIn?: string | null) {
 }
 
 // ---------- measurements ----------
-export const MEASUREMENT_KINDS = ["bodyweight", "bodyfat", "neck", "shoulders", "chest", "waist", "hips", "left_arm", "right_arm", "left_thigh", "right_thigh", "calves"] as const;
-export async function logMeasurement(userId: string, d: { kind: string; value: number; date?: Date }) {
-  const row = { id: id(), userId, kind: d.kind, value: d.value, date: d.date ?? new Date() };
-  await db.insert(measurement).values(row);
+export { MEASUREMENT_KINDS } from "./measure";
+export type MeasurementInput = { id?: string; kind: string; value: number; date?: Date; note?: string | null };
+function checkMeasurement(d: MeasurementInput) {
+  const err = validateStored(d.kind, d.value);
+  if (err) throw new Error(err);
+  if (d.date && (isNaN(+d.date) || +d.date > Date.now() + 36 * 3600e3 || d.date.getUTCFullYear() < 1950)) throw new Error("Pick a date that isn't in the future");
+  const note = d.note?.trim() || null;
+  if (note && note.length > NOTE_MAX) throw new Error(`Note is too long (max ${NOTE_MAX} characters)`);
+  return note;
+}
+/** Create (or, with a client id, idempotently upsert: safe for offline retries). */
+export async function logMeasurement(userId: string, d: MeasurementInput) {
+  const note = checkMeasurement(d);
+  const row = { id: d.id && /^[\w-]{8,64}$/.test(d.id) ? d.id : id(), userId, kind: d.kind, value: d.value, date: d.date ?? new Date(), note };
+  const existing = await db.select({ userId: measurement.userId }).from(measurement).where(eq(measurement.id, row.id));
+  if (existing[0] && existing[0].userId !== userId) throw new Error("Not found");
+  await db.insert(measurement).values(row).onConflictDoUpdate({ target: measurement.id, set: { kind: row.kind, value: row.value, date: row.date, note: row.note } });
   return row;
+}
+export async function updateMeasurement(userId: string, mid: string, d: Omit<MeasurementInput, "id">) {
+  const note = checkMeasurement(d);
+  const r = await db.update(measurement).set({ kind: d.kind, value: d.value, ...(d.date ? { date: d.date } : {}), note })
+    .where(and(eq(measurement.id, mid), eq(measurement.userId, userId))).returning();
+  if (!r[0]) throw new Error("Measurement not found");
+  return r[0];
 }
 export async function listMeasurements(userId: string, kind?: string) {
   const conds = [eq(measurement.userId, userId)];
@@ -318,7 +341,8 @@ export async function listMeasurements(userId: string, kind?: string) {
   return db.select().from(measurement).where(and(...conds)).orderBy(desc(measurement.date));
 }
 export async function deleteMeasurement(userId: string, mid: string) {
-  await db.delete(measurement).where(and(eq(measurement.id, mid), eq(measurement.userId, userId)));
+  const r = await db.delete(measurement).where(and(eq(measurement.id, mid), eq(measurement.userId, userId))).returning({ id: measurement.id });
+  return r.length > 0;
 }
 
 // ---------- API keys ----------

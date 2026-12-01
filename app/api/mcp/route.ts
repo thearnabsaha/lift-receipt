@@ -2,6 +2,7 @@ import { createMcpHandler, withMcpAuth } from "mcp-handler";
 import { z } from "zod";
 import * as svc from "@/lib/services";
 import { round, toKg } from "@/lib/calc";
+import { toShown, toStored, unitLabel } from "@/lib/measure";
 
 export const maxDuration = 60;
 const BASE = process.env.BETTER_AUTH_URL || "https://lift-receipt.vercel.app";
@@ -252,19 +253,42 @@ const handler = createMcpHandler(
       inputSchema: z.object({ weeks: z.number().int().min(1).max(104).default(12) }),
     }, async (a, ctx) => ok(await svc.progressSummary(uid(ctx), a.weeks)));
 
+    const lenIn = z.enum(["cm", "in"]).optional().describe("Unit of tape measurements in this call. Defaults to the user's setting (cm unless changed).");
+    const measureOut = async (u: string, rows: { id: string; kind: string; value: number; date: Date; note: string | null }[]) => {
+      const s = await svc.getSettings(u); const mass = s.unit === "lb" ? "lb" : "kg"; const len = s.lengthUnit === "in" ? "in" : "cm";
+      return rows.map((m) => ({ id: m.id, kind: m.kind, value: round(toShown(m.kind, m.value, mass, len), 1), unit: unitLabel(m.kind, mass, len), date: m.date, note: m.note }));
+    };
+    const toStoredFor = async (u: string, kind: string, v: number, unit?: "kg" | "lb", len?: "cm" | "in") => {
+      const s = await svc.getSettings(u);
+      return toStored(kind, v, unit ?? (s.unit === "lb" ? "lb" : "kg"), len ?? (s.lengthUnit === "in" ? "in" : "cm"));
+    };
     server.registerTool("log_measurement", {
-      title: "Log bodyweight / measurement", description: "Log bodyweight (value in the given unit kg/lb) or a body measurement: bodyfat (%), or neck, shoulders, chest, waist, hips, left_arm, right_arm, left_thigh, right_thigh, calves (cm).",
-      inputSchema: z.object({ kind: z.enum(svc.MEASUREMENT_KINDS).default("bodyweight"), value: z.number().positive(), unit: unitIn, date: z.string().optional() }),
+      title: "Log bodyweight / measurement", description: "Log bodyweight (kg/lb), body fat (%) or a tape measurement (neck, shoulders, chest, waist, hips, left/right arm, left/right forearm, left/right thigh, calves) in cm or in.",
+      inputSchema: z.object({ kind: z.enum(svc.MEASUREMENT_KINDS).default("bodyweight"), value: z.number().positive(), unit: unitIn, lengthUnit: lenIn, date: z.string().optional().describe("ISO date/datetime, default now"), note: z.string().max(280).optional() }),
     }, async (a, ctx) => {
       const u = uid(ctx);
-      const value = a.kind === "bodyweight" ? conv(a.value, await unitFor(u, a.unit))! : a.value;
-      return ok(await svc.logMeasurement(u, { kind: a.kind, value, date: a.date ? new Date(a.date) : undefined }));
+      const r = await svc.logMeasurement(u, { kind: a.kind, value: await toStoredFor(u, a.kind, a.value, a.unit, a.lengthUnit), date: a.date ? new Date(a.date) : undefined, note: a.note });
+      return ok((await measureOut(u, [r]))[0]);
     });
+    server.registerTool("update_measurement", {
+      title: "Edit measurement", description: "Change the value, date or note of a measurement entry (id from list_measurements). Omitted fields stay the same.",
+      inputSchema: z.object({ id: z.string(), value: z.number().positive().optional(), unit: unitIn, lengthUnit: lenIn, date: z.string().optional(), note: z.string().max(280).nullable().optional() }),
+    }, async (a, ctx) => {
+      const u = uid(ctx);
+      const cur = (await svc.listMeasurements(u)).find((m) => m.id === a.id);
+      if (!cur) return { content: [{ type: "text" as const, text: "Measurement not found" }], isError: true };
+      const r = await svc.updateMeasurement(u, cur.id, { kind: cur.kind, value: a.value != null ? await toStoredFor(u, cur.kind, a.value, a.unit, a.lengthUnit) : cur.value, date: a.date ? new Date(a.date) : cur.date, note: a.note !== undefined ? a.note : cur.note });
+      return ok((await measureOut(u, [r]))[0]);
+    });
+    server.registerTool("delete_measurement", {
+      title: "Delete measurement", description: "Permanently delete one measurement entry (id from list_measurements).",
+      inputSchema: z.object({ id: z.string() }),
+    }, async (a, ctx) => ok({ deleted: await svc.deleteMeasurement(uid(ctx), a.id), id: a.id }));
 
     server.registerTool("list_measurements", {
-      title: "List measurements", description: "List bodyweight (kg) / measurement entries, newest first.",
-      inputSchema: z.object({ kind: z.string().optional() }),
-    }, async (a, ctx) => ok((await svc.listMeasurements(uid(ctx), a.kind)).slice(0, 100)));
+      title: "List measurements", description: "List bodyweight / body fat / tape measurement entries, newest first, in the user's units (kg/lb, cm/in).",
+      inputSchema: z.object({ kind: z.string().optional(), limit: z.number().int().min(1).max(500).optional() }),
+    }, async (a, ctx) => { const u = uid(ctx); return ok(await measureOut(u, (await svc.listMeasurements(u, a.kind)).slice(0, a.limit ?? 100))); });
 
     server.registerTool("get_stats", {
       title: "Stats", description: "Overall training stats: total workouts, volume (kg), sets, hours, weekly streak, this week's workouts, top exercises, and the user's unit setting.",

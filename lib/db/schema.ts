@@ -124,6 +124,7 @@ export const measurement = pgTable(
     kind: text("kind").notNull(), // bodyweight | bodyfat | waist | chest | arms | thighs | ...
     value: real("value").notNull(), // kg for bodyweight, cm for lengths, % for bodyfat
     date: timestamp("date").notNull(),
+    note: text("note"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
   },
   (t) => [index("measurement_user_idx").on(t.userId, t.kind, t.date)],
@@ -132,6 +133,8 @@ export const measurement = pgTable(
 export const settings = pgTable("settings", {
   userId: text("user_id").primaryKey().references(() => user.id, { onDelete: "cascade" }),
   unit: text("unit").notNull().default("kg"),
+  /** body tape measurements: cm | in */
+  lengthUnit: text("length_unit").notNull().default("cm"),
   restSec: integer("rest_sec").notNull().default(120),
   autoRest: boolean("auto_rest").notNull().default(true),
   /** IANA zone auto-detected from the user's device on their last app visit. */

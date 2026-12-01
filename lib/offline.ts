@@ -1,6 +1,7 @@
 "use client";
 import { get, set } from "idb-keyval";
-import { deleteWorkoutAction, saveRoutineAction } from "@/app/actions";
+import { deleteMeasurementAction, deleteWorkoutAction, logMeasurementAction, saveRoutineAction, updateMeasurementAction } from "@/app/actions";
+import { mergeOp, type MOp } from "@/lib/measure";
 import { classifyStatus } from "@/lib/sync-status";
 import { mergeDelete, dueDeletes, UNDO_MS, type PendingDelete } from "@/lib/delete-queue";
 import type { WorkoutExercise } from "@/lib/db/schema";
@@ -19,6 +20,39 @@ async function flushRoutines() {
   await set(RKEY, left);
 }
 
+/* ---------- body measurements made offline (or when a save failed on the network) ---------- */
+const MKEY = "lr-measure-queue";
+export async function pendingMeasureOps(): Promise<MOp[]> { return (await get(MKEY)) ?? []; }
+export async function queueMeasureOp(op: MOp) {
+  await set(MKEY, mergeOp(await pendingMeasureOps(), op));
+  window.dispatchEvent(new Event("lr-measure")); window.dispatchEvent(new Event("lr-queue"));
+}
+let mflush = false;
+/** Returns how many were sent and the validation errors of any the server refused (those are dropped). */
+export async function flushMeasurements(): Promise<{ sent: number; rejected: string[] }> {
+  const res = { sent: 0, rejected: [] as string[] };
+  if (mflush || !navigator.onLine) return res;
+  mflush = true;
+  try {
+    const q = await pendingMeasureOps(); if (!q.length) return res;
+    const done = new Set<MOp>();
+    for (const o of q) {
+      try {
+        const r = o.op === "delete" ? (await deleteMeasurementAction(o.id), { ok: true as const })
+          : o.op === "create" ? await logMeasurementAction({ id: o.id, ...o.data })
+          : await updateMeasurementAction(o.id, o.data);
+        done.add(o);
+        if (r && typeof r === "object" && "ok" in r && r.ok === false) res.rejected.push(r.error); else res.sent++;
+      } catch { /* network: keep for later */ }
+    }
+    // re-read: ops may have been added while we were sending
+    const now = await pendingMeasureOps();
+    await set(MKEY, now.filter((o) => ![...done].some((d) => d.id === o.id && d.op === o.op && JSON.stringify(d) === JSON.stringify(o))));
+    window.dispatchEvent(new Event("lr-measure"));
+  } finally { mflush = false; }
+  return res;
+}
+
 const KEY = "lr-sync-queue";
 export type Queued = { id: string; payload: unknown; queuedAt: number; unit?: "kg" | "lb"; rejected?: string | null };
 
@@ -30,7 +64,7 @@ export async function queueWorkout(id: string, payload: unknown, unit?: "kg" | "
   window.dispatchEvent(new Event("lr-queue"));
 }
 export async function queueSize() {
-  return ((await get(KEY)) as Queued[] | undefined)?.length ?? 0;
+  return (((await get(KEY)) as Queued[] | undefined)?.length ?? 0) + (await pendingMeasureOps()).length;
 }
 /** POSTs a workout to the sync endpoint; status null = network failure. */
 export async function postWorkout(payload: unknown): Promise<{ status: number | null; error?: string }> {
@@ -62,6 +96,8 @@ export async function flushQueue(): Promise<number> {
     await set(KEY, left);
     await flushRoutines();
     await flushDeletes();
+    const m = await flushMeasurements();
+    if (m.rejected.length) window.dispatchEvent(new CustomEvent("lr-measure-rejected", { detail: m.rejected }));
     window.dispatchEvent(new Event("lr-queue"));
   } finally { flushing = false; }
   return sent;

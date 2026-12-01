@@ -5,8 +5,8 @@ export const BACKUP_VERSION = 1;
 export type BExercise = { id: string; name: string; muscle: string; equipment: string; instructions: string | null };
 export type BRoutine = { id: string; name: string; folder: string | null; notes: string | null; exercises: WorkoutExercise[] };
 export type BWorkout = { id: string; name: string; notes: string | null; routineId: string | null; startedAt: string; endedAt: string | null; exercises: WorkoutExercise[] };
-export type BMeasurement = { kind: string; value: number; date: string };
-export type BSettings = { unit: string; restSec: number; autoRest: boolean; timezoneOverride: string | null };
+export type BMeasurement = { kind: string; value: number; date: string; note?: string | null };
+export type BSettings = { unit: string; lengthUnit?: string; restSec: number; autoRest: boolean; timezoneOverride: string | null };
 export type Backup = {
   app: "fortis"; version: number; exportedAt: string;
   exercises: BExercise[]; favorites: string[]; routines: BRoutine[]; workouts: BWorkout[]; measurements: BMeasurement[]; settings: BSettings | null;

@@ -72,8 +72,8 @@ export async function exportBackup(userId: string): Promise<Backup> {
     favorites: favs.map((f) => f.id),
     routines: rs.map((r) => ({ id: r.id, name: r.name, folder: r.folder, notes: r.notes, exercises: r.exercises })),
     workouts: ws.map((w) => ({ id: w.id, name: w.name, notes: w.notes, routineId: w.routineId, startedAt: w.startedAt.toISOString(), endedAt: w.endedAt?.toISOString() ?? null, exercises: w.exercises })),
-    measurements: ms.map((m) => ({ kind: m.kind, value: m.value, date: m.date.toISOString() })),
-    settings: st ? { unit: st.unit, restSec: st.restSec, autoRest: st.autoRest, timezoneOverride: st.timezoneOverride } : null,
+    measurements: ms.map((m) => ({ kind: m.kind, value: m.value, date: m.date.toISOString(), ...(m.note ? { note: m.note } : {}) })),
+    settings: st ? { unit: st.unit, lengthUnit: st.lengthUnit, restSec: st.restSec, autoRest: st.autoRest, timezoneOverride: st.timezoneOverride } : null,
   };
 }
 
@@ -109,8 +109,8 @@ export async function restoreChunk(userId: string, raw: unknown) {
   const fx = (l: WorkoutExercise[]) => l.map((e) => (known.has(e.exerciseId) ? e : { ...e, exerciseId: fix.get(e.name) ?? e.exerciseId }));
   if (p.routines.length) await db.insert(routine).values(p.routines.map((r) => ({ ...r, userId, exercises: fx(r.exercises) })));
   if (p.workouts.length) await db.insert(workout).values(p.workouts.map((w) => ({ ...w, userId, startedAt: new Date(w.startedAt), endedAt: w.endedAt ? new Date(w.endedAt) : null, exercises: fx(w.exercises) })));
-  if (p.measurements.length) await db.insert(measurement).values(p.measurements.map((m) => ({ id: randomUUID(), userId, kind: m.kind, value: m.value, date: new Date(m.date) })));
+  if (p.measurements.length) await db.insert(measurement).values(p.measurements.map((m) => ({ id: randomUUID(), userId, kind: m.kind, value: m.value, date: new Date(m.date), note: typeof m.note === "string" ? m.note.slice(0, 280) : null })));
   if (p.favorites.length) await db.insert(favoriteExercise).values(p.favorites.map((exerciseId) => ({ userId, exerciseId }))).onConflictDoNothing();
-  if (p.settings) await db.insert(settings).values({ userId, unit: p.settings.unit === "lb" ? "lb" : "kg", restSec: p.settings.restSec, autoRest: p.settings.autoRest, timezoneOverride: p.settings.timezoneOverride }).onConflictDoNothing();
+  if (p.settings) await db.insert(settings).values({ userId, unit: p.settings.unit === "lb" ? "lb" : "kg", lengthUnit: p.settings.lengthUnit === "in" ? "in" : "cm", restSec: p.settings.restSec, autoRest: p.settings.autoRest, timezoneOverride: p.settings.timezoneOverride }).onConflictDoNothing();
   return { workouts: p.workouts.length, routines: p.routines.length, exercises: p.createExercises.length + fix.size, measurements: p.measurements.length };
 }

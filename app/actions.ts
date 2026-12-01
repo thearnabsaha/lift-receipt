@@ -38,7 +38,7 @@ export async function createExerciseAction(d: { name: string; muscle: string; eq
 export async function deleteExerciseAction(id: string) {
   const u = await requireUser(); await svc.deleteExercise(u.id, id); return done();
 }
-export async function updateSettingsAction(p: { unit?: string; timezoneOverride?: string | null }) {
+export async function updateSettingsAction(p: { unit?: string; lengthUnit?: string; timezoneOverride?: string | null }) {
   const u = await requireUser(); const s = await svc.updateSettings(u.id, p); done(); return s;
 }
 /** Called by the client when the device's IANA zone differs from what we stored (no revalidate: cheap + silent). */
@@ -46,8 +46,17 @@ export async function syncTimezoneAction(tz: string) {
   const u = await requireUser(); await svc.syncTimezone(u.id, tz);
   return { ok: true };
 }
-export async function logMeasurementAction(d: { kind: string; value: number; date?: string }) {
-  const u = await requireUser(); await svc.logMeasurement(u.id, { kind: d.kind, value: d.value, date: d.date ? new Date(d.date) : undefined }); return done();
+type MeasureIn = { id?: string; kind: string; value: number; date?: string; note?: string | null };
+/** Returns { ok, error } instead of throwing so the UI can show the validation message (server errors are masked in prod). */
+export async function logMeasurementAction(d: MeasureIn) {
+  const u = await requireUser();
+  try { const r = await svc.logMeasurement(u.id, { id: d.id, kind: d.kind, value: Number(d.value), date: d.date ? new Date(d.date) : undefined, note: d.note }); done(); return { ok: true as const, id: r.id }; }
+  catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : "Could not save" }; }
+}
+export async function updateMeasurementAction(id: string, d: Omit<MeasureIn, "id">) {
+  const u = await requireUser();
+  try { await svc.updateMeasurement(u.id, id, { kind: d.kind, value: Number(d.value), date: d.date ? new Date(d.date) : undefined, note: d.note }); done(); return { ok: true as const }; }
+  catch (e) { return { ok: false as const, error: e instanceof Error ? e.message : "Could not save" }; }
 }
 export async function deleteMeasurementAction(id: string) {
   const u = await requireUser(); await svc.deleteMeasurement(u.id, id); return done();
