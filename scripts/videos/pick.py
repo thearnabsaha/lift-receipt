@@ -27,7 +27,7 @@ def toks(s):
     s = re.sub(r"\bpush ?ups?\b", "push up", s); s = re.sub(r"\bpull ?ups?\b", "pull up", s); s = re.sub(r"\bchin ?ups?\b", "chin up", s)
     s = re.sub(r"\bsit ?ups?\b", "sit up", s); s = re.sub(r"\bstep ?ups?\b", "step up", s); s = re.sub(r"\bskull ?crushers?\b", "skullcrusher", s)
     s = re.sub(r"\bpull ?downs?\b", "pulldown", s); s = re.sub(r"\bpush ?downs?\b", "pushdown", s); s = re.sub(r"\bkick ?backs?\b", "kickback", s)
-    s = re.sub(r"\bt ?bar\b", "tbar", s); s = re.sub(r"\bez ?bar\b", "ez", s); s = re.sub(r"\bhex ?bar\b", "trap", s); s = re.sub(r"\bstair ?master\b", "stair climber", s)
+    s = re.sub(r"\bface ?pulls?\b", "face pull", s); s = re.sub(r"\bt ?bar\b", "tbar", s); s = re.sub(r"\bez ?bar\b", "ez", s); s = re.sub(r"\bhex ?bar\b", "trap", s); s = re.sub(r"\bstair ?master\b", "stair climber", s)
     t = set(re.findall(r"[a-z0-9']+", s))
     for w in list(t):
         if w.endswith("es") and w[:-2] in ("press", "crunch", "lunge"): t.add(w[:-2])
@@ -56,7 +56,7 @@ NEG = {"Walking": r"farmer|lunge|meditation|handstand|duck|fight|pounds|hand ?wa
 def core(n, eq):
     nm = re.sub(r"\(.*?\)", "", n); t = set(toks(nm)) - STOP
     t -= CORE_DROP.get(n, set())
-    if eq in EQW: t.add(EQW[eq])
+    if eq in EQW and "(" in n: t.add(EQW[eq])
     if "triceps" in t and ({"pushdown", "extension", "kickback", "dip"} & t): t.discard("triceps")
     return {w for w in t if not (w.endswith("s") and w[:-1] in t)}
 BAD = re.compile(r"\b(vs|versus|challenge|prank|reaction|funny|fail|meme|asmr|transformation|day \d+|\d+ ?days?|world record|#viral|giveaway|sale|discount|promo|review|unboxing|my (?:new|home) gym)\b", re.I)
@@ -70,6 +70,9 @@ def score(e, v, long):
     if n in REQ:
         tl = v["title"].lower()
         if not all(re.search(r, tl) for r in REQ[n]) or (n in NEG and re.search(NEG[n], tl)): return None
+        if eq != "Cardio":
+            nt = toks(n)
+            if any(f in tt and f not in nt for f in FLAGS if f not in ("machine", "standing", "seated")): return None
     else:
         c = core(n, eq)
         if {"bench", "press"} <= c:
@@ -124,7 +127,7 @@ for e in state["ex"]:
     pick, chs = [], [v["channel"] for v in cur]
     for s_, v in S:
         if len(pick) >= need_s: break
-        if sum(1 for c in chs if c == v["channel"]) >= 2: continue
+        if sum(1 for c in chs if c == v["channel"]) >= 3 and v["id"] not in PREFER.get(k, []): continue
         pick.append({"videoId": v["id"], "title": v["title"], "channel": v["channel"], "vertical": True}); chs.append(v["channel"]); taken.add(v["id"])
     if need_l and L:
         v = L[0][1]; pick.append({"videoId": v["id"], "title": v["title"], "channel": v["channel"]}); taken.add(v["id"])

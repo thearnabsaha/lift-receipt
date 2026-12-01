@@ -1,9 +1,389 @@
 {
-  "_why": "Human review of pick.py output. block = never use (off-topic, wrong variation, low-quality channel); prefer = take these first for that exercise.",
-  "block": ["N45F6bYuspY", "Bk4-YooAZ50", "kYw-bfn4sZw", "0s43OAV1Lks", "7vbNMc3-CV8", "eN_DULy_dlg", "3mGw7s3pQGc", "L1gTlZB6UcU", "NyO5y-G5Ceg"],
-  "prefer": {
-    "bi_bench-press-dumbbell": ["KbAB7hbiyGA"],
-    "bi_chest-fly-machine": ["K15uV7lcNqs"],
-    "bi_push-up": ["FgO5YSq2IaA"]
-  }
+ "_why": "Human review of pick.py output. block = never use (off-topic, wrong variation, low-quality channel); prefer = take these first for that exercise.",
+ "block": [
+  "00GndemZ47c",
+  "0s43OAV1Lks",
+  "0wOhTVM6I6k",
+  "1-XuDxl4Gc8",
+  "1ma44QZzLuo",
+  "2HWBXw4efz4",
+  "2fFIRmW5Quw",
+  "3dehV6GSssw",
+  "3mGw7s3pQGc",
+  "5SI7R4e6qfE",
+  "5ZAb92EU1Vo",
+  "5jXUZopuQik",
+  "5tDvUjyY3a4",
+  "634F4Omisgo",
+  "6Jj7Lhwz91E",
+  "6OZA6IRF1rw",
+  "6R9z1HhxGC8",
+  "6ipd_ReNvYE",
+  "76PzOKBQ4NA",
+  "7vbNMc3-CV8",
+  "96uDbymTaHM",
+  "972-Ix_0ARI",
+  "9jEwoCP7sSc",
+  "AHvBxio0efk",
+  "AiYzzRoXOEY",
+  "BQWWJHxMdvE",
+  "BY55xXL0HCg",
+  "BjhQVoyYAJw",
+  "Bk4-YooAZ50",
+  "BkkciJAepMQ",
+  "D1OTPrdsunw",
+  "DM-aBk1gYSA",
+  "DeI5yPMbgAA",
+  "E0k5ygz0mjM",
+  "Erlq-j9ZdMQ",
+  "ExTRscuNfnU",
+  "F-USZMJJZVU",
+  "G_9ybqF36Q8",
+  "H7UJ0ECpWKQ",
+  "H8jf3DwlIlo",
+  "HeovYNoZDRg",
+  "HoV1EtX_iHw",
+  "JOmSljsjOt0",
+  "JYKEbPJAGZU",
+  "JdblbXDFZpM",
+  "JxLdiG2hKSs",
+  "K0S062tz7H4",
+  "KPrt-o_qDC0",
+  "KRfFRwFWIts",
+  "Kfbfkd0Sf_o",
+  "Kj5VFsD1NkA",
+  "Kl3LEzQ5Zqs",
+  "KzFoSuWt4yA",
+  "L1gTlZB6UcU",
+  "L8bfbBzp9NM",
+  "L9lb8QtzAYE",
+  "LK-pAoXhQNQ",
+  "LSg6Df6iTLQ",
+  "N45F6bYuspY",
+  "NyO5y-G5Ceg",
+  "PLEJDINBu2o",
+  "QXUKKNq7Ikk",
+  "RHJIiWflo_s",
+  "RuPEBR15uo4",
+  "SqhM5mGAfn0",
+  "Sr_xLHaXmHM",
+  "TJFpjnb5cIY",
+  "VIAXwrKua9A",
+  "VjlWzKJNm8E",
+  "WQBZ703-u0s",
+  "WVfY6CjzHnE",
+  "WeCFjx-89hM",
+  "X1iQTOSif7U",
+  "X8GJz6lQW5E",
+  "XStJV_1axQY",
+  "X_m2HlXZzn0",
+  "XzaRtvYy_Ow",
+  "YEkYkBAJBtE",
+  "YgWZfSlA15Q",
+  "YoN4StqQGto",
+  "Z4kQXUpooyg",
+  "ZNwEaLyk9Gs",
+  "ZT-Q-Tl8y7I",
+  "ZTsuNUzq3e4",
+  "b2gKNJXLdxE",
+  "b2r_2yjReYg",
+  "bqI21ZZlB9I",
+  "btfqylP4-nM",
+  "c7VLp2CqDOU",
+  "c7sl3xYE450",
+  "cAMVLbgAX74",
+  "cG1OIgExebA",
+  "cUF5bmzuutw",
+  "coonHpaCDMs",
+  "cvH4rkAOupk",
+  "eCVGgNLDdlU",
+  "eN_DULy_dlg",
+  "ePkf9prt9oc",
+  "eRyncWft-rM",
+  "e_7Q_SAbma4",
+  "em-09DpDpRo",
+  "eodDageKm-A",
+  "epD1DX_-ues",
+  "eyeuugrpLYA",
+  "f3WPNZoR3cY",
+  "f_OGBg2KxgY",
+  "gVr_qmy3Gfg",
+  "hdl7bkdEDS8",
+  "jfHW1GXUAXU",
+  "jy8L7l-3hRI",
+  "kW4XKLXsXPQ",
+  "kYw-bfn4sZw",
+  "kpyfg_kxxaY",
+  "l1OwmyAncho",
+  "lMYs7FY8os4",
+  "lNNzKbvNr7w",
+  "lo0J6fEQ7zk",
+  "msWnxweV6kE",
+  "nAFc9yPhigU",
+  "o-Z45kL6Y40",
+  "oNiXD1IeZrw",
+  "olLNtjwGBSw",
+  "p1dTK5f73sY",
+  "pOcckJ6BZbg",
+  "ppoIeLvSB2g",
+  "pt7K6G5TOkM",
+  "q0zngW0oiT0",
+  "qY2HisLAQ_8",
+  "qh0qkYAH8GE",
+  "rUex043ACsM",
+  "s04b_rLH04U",
+  "uKgZVPnclAs",
+  "uxaaX7MV_Uo",
+  "vUbT60xhVIU",
+  "vjkznbqrl7o",
+  "vpjDBN3ouLU",
+  "vznJWuEbLJs",
+  "w0OH_C6166M",
+  "wO22NP1uCTc",
+  "wuWBGb_2WCA",
+  "wyYk2WTPLoo",
+  "xCsQpfQgTdg",
+  "xOBsq18Ey6c",
+  "xPwbRn9hiaU",
+  "xh-KeB6AIgU",
+  "xoFZkPTI1mk",
+  "ycykOblg118",
+  "zR2P_8ah6IA"
+ ],
+ "prefer": {
+  "bi_bench-press-dumbbell": [
+   "KbAB7hbiyGA"
+  ],
+  "bi_chest-fly-machine": [
+   "K15uV7lcNqs"
+  ],
+  "bi_push-up": [
+   "FgO5YSq2IaA"
+  ],
+  "bi_row-machine": [
+   "p88Y69wWQz0",
+   "yrRHFZ3MDxA"
+  ],
+  "bi_shoulder-press-machine": [
+   "58VrYLydDPE"
+  ],
+  "bi_single-arm-row-dumbbell": [
+   "i9BJwVCK5VQ"
+  ],
+  "bi_lateral-raise-cable": [
+   "xrBcuPNTxLg"
+  ],
+  "bi_front-raise-plate": [
+   "OWVS6FkLstU"
+  ],
+  "bi_reverse-fly-machine": [
+   "O2J8Qs7Wl3U",
+   "wh7PXRuSq-E"
+  ],
+  "bi_bicep-curl-barbell": [
+   "hd0GSPY5cYk"
+  ],
+  "bi_bicep-curl-dumbbell": [
+   "oJh2DjKkfNY"
+  ],
+  "bi_ez-bar-curl": [
+   "zta8JuQZC_A"
+  ],
+  "bi_overhead-triceps-extension-cable": [
+   "-b62OqQErsw"
+  ],
+  "bi_diamond-push-up": [
+   "I6vkQzlcV6o"
+  ],
+  "bi_triceps-extension-machine": [
+   "fwzkg88Okwo"
+  ],
+  "bi_squat-smith-machine": [
+   "3PpzYOubZ5A"
+  ],
+  "bi_hack-squat": [
+   "Ogn23cN8iFY"
+  ],
+  "bi_air-squat": [
+   "Bn0YABRZ-J0"
+  ],
+  "bi_sissy-squat": [
+   "37CoLbZ8G_Q"
+  ],
+  "bi_belt-squat": [
+   "ymY2pd1rFTs"
+  ],
+  "bi_glute-ham-raise": [
+   "DJY6t_9tlT0",
+   "blX1If7ScxY"
+  ],
+  "bi_dead-bug": [
+   "vW2487aI2tw"
+  ],
+  "bi_decline-push-up": [
+   "jBH1xj-wDjk"
+  ]
+ },
+ "add": {
+  "bi_decline-bench-press-barbell": [
+   "a-UFQE4oxWY",
+   "n1tcR0lvbcI",
+   "nJkNpDDsTFk"
+  ],
+  "bi_decline-bench-press-dumbbell": [
+   "1OdTFeN90W4",
+   "vVwnsVzw2G0"
+  ],
+  "bi_low-cable-fly": [
+   "u5X5x1fw_SA",
+   "Lw2nYqhn0Ic"
+  ],
+  "bi_t-bar-row": [
+   "8pR3JoZ0iBU",
+   "6odiVKtcYsQ"
+  ],
+  "bi_pull-up-assisted": [
+   "WLzut1ZxxTY",
+   "b3L_d3zACC0",
+   "CdO5BvP6Ti8"
+  ],
+  "bi_good-morning": [
+   "Ctcldf6aJZM",
+   "hSosylK0SNQ",
+   "5DonmXxz6Qk"
+  ],
+  "bi_push-press": [
+   "E08qfKbmFJk"
+  ],
+  "bi_lateral-raise-machine": [
+   "-a8osFsiWlI",
+   "Zi9nYtLsuz0"
+  ],
+  "bi_landmine-press": [
+   "gH7PDepHNck",
+   "Iu5pYQEkj38"
+  ],
+  "bi_spider-curl": [
+   "kGqolibR7jk"
+  ],
+  "bi_triceps-rope-pushdown": [
+   "6Dh8sD6aNQE",
+   "HcY4OSCSctI",
+   "9UbC-sCHzM8"
+  ],
+  "bi_jm-press": [
+   "yegFPNYP_zc",
+   "h-QmpzLX9qU"
+  ],
+  "bi_reverse-wrist-curl": [
+   "iztqfOusW_s",
+   "w9GrE4ARtms"
+  ],
+  "bi_high-bar-squat": [
+   "mrqoQCrLYHw",
+   "4D8wjuk7IVk"
+  ],
+  "bi_box-squat": [
+   "hy0nD5YwExI"
+  ],
+  "bi_goblet-squat": [
+   "eLX_dyvooKQ"
+  ],
+  "bi_walking-lunge": [
+   "6Rhchj0nCp8",
+   "Tc1TsAdoDRo"
+  ],
+  "bi_reverse-lunge-barbell": [
+   "TI2U-RfbALY",
+   "mzPFverp8tM"
+  ],
+  "bi_stiff-leg-deadlift": [
+   "q3mVYFBaLq4",
+   "Wou9zVQrAfs"
+  ],
+  "bi_glute-ham-raise": [
+   "DJY6t_9tlT0",
+   "blX1If7ScxY",
+   "gK5MIYPDfoQ"
+  ],
+  "bi_hip-thrust-machine": [
+   "sxOrVuCvWq4",
+   "e7_zkMK53AU"
+  ],
+  "bi_hip-adduction-machine": [
+   "ktLkqP1upq0",
+   "iPLvw74e7Tk"
+  ],
+  "bi_single-leg-calf-raise": [
+   "E1mG5L9rpFc"
+  ],
+  "bi_sit-up": [
+   "GSjm29FESiQ",
+   "Zl5q3os9bao"
+  ],
+  "bi_pallof-press": [
+   "YWfioXCZCu0",
+   "Q9rTnVIxKuw",
+   "J2QfOZVBoAc"
+  ],
+  "bi_woodchopper-cable": [
+   "90Qh5XG6mqs",
+   "BrXm1kg4SKI"
+  ],
+  "bi_hang-clean": [
+   "xgiPhu5PbBA",
+   "olKXKI9cRtA",
+   "ICn6IUOA7QU"
+  ],
+  "bi_clean-and-jerk": [
+   "VwNkc1QYUGA",
+   "xhFFaPLJ8eg",
+   "lwDWcC4Gh_Q"
+  ],
+  "bi_thruster-barbell": [
+   "RqRX_PfMJ5A",
+   "xpLACw6SnXM",
+   "8FhjyoAlaFg"
+  ],
+  "bi_turkish-get-up": [
+   "pO1OgmjhUYE",
+   "XVEMTDlNLyU",
+   "TcxzzyBziYA"
+  ],
+  "bi_box-jump": [
+   "HJZh-12p6vg",
+   "hDiQD4xhVDw"
+  ],
+  "bi_cycling": [
+   "sJeSblqIDJQ",
+   "unTUgGMCS0M",
+   "pqeeB5JWFg4"
+  ],
+  "bi_jump-rope": [
+   "OmZtq5Gy_sE",
+   "Gt9hlRMXDXc"
+  ],
+  "bi_walking": [
+   "VL0AOiZt_lg",
+   "K7Ehvq-bm6I"
+  ],
+  "bi_meadows-row": [
+   "UtibbtC5sro"
+  ],
+  "bi_seal-row": [
+   "YSW2SKoiN1s"
+  ],
+  "bi_front-squat": [
+   "N4WGYDGu6bI"
+  ],
+  "bi_lat-pulldown-cable": [
+   "CAwf7n6Luuc"
+  ]
+ },
+ "replace": {
+  "zAmsHhc2zCw": "-fD2TSL2s7I"
+ },
+ "_why_replace": {
+  "zAmsHhc2zCw": "Walking video was Nordic walking (poles); replaced with a physical therapist's normal walking technique video."
+ }
 }
