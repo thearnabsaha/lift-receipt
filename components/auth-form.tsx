@@ -7,6 +7,7 @@ import { useState } from "react";
 const safeNext = (v: string | null) => (v && v.startsWith("/") && !v.startsWith("//") ? v : null);
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { PASSWORD_MIN, validateEmail } from "@/lib/account";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,19 +22,27 @@ export function AuthForm({ mode, next: rawNext }: { mode: "sign-in" | "sign-up";
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const password = String(f.get("password"));
+    if (loading) return;
+    if (!navigator.onLine) return toast.error("You're offline. Connect to the internet to sign in.");
+    if (mode === "sign-up") {
+      const em = validateEmail(String(f.get("email")).trim()); if (em) return toast.error(em);
+      if (password.length < PASSWORD_MIN) return toast.error(`Password needs at least ${PASSWORD_MIN} characters`);
+    }
     setLoading(true);
     let res;
-    if (mode === "sign-up") {
-      const email = String(f.get("email"));
-      res = await authClient.signUp.email({ email, password, name: String(f.get("name") || email.split("@")[0]) });
-    } else {
-      const id = String(f.get("identifier")).trim();
-      res = id.includes("@")
-        ? await authClient.signIn.email({ email: id, password })
-        : await authClient.signIn.username({ username: id, password });
-    }
+    try {
+      if (mode === "sign-up") {
+        const email = String(f.get("email")).trim().toLowerCase();
+        res = await authClient.signUp.email({ email, password, name: String(f.get("name") || "").trim().slice(0, 60) || email.split("@")[0] });
+      } else {
+        const id = String(f.get("identifier")).trim();
+        res = id.includes("@")
+          ? await authClient.signIn.email({ email: id.toLowerCase(), password })
+          : await authClient.signIn.username({ username: id, password });
+      }
+    } catch { setLoading(false); return toast.error("Couldn't reach Fortis. Check your connection and try again."); }
     setLoading(false);
-    if (res.error) return toast.error(res.error.message ?? "Something went wrong");
+    if (res.error) return toast.error(res.error.status === 401 || /invalid/i.test(res.error.message ?? "") ? "Wrong username/email or password" : res.error.message ?? "Something went wrong");
     router.push(next ?? "/workout"); router.refresh();
   };
   return (
@@ -43,9 +52,9 @@ export function AuthForm({ mode, next: rawNext }: { mode: "sign-in" | "sign-up";
         <h1 className="mt-5 text-center text-2xl font-semibold tracking-tight">{mode === "sign-in" ? "Welcome back" : "Create your account"}</h1>
         <p className="mono-label mt-1 text-center">{mode === "sign-in" ? "Sign in to keep logging" : "Free. No card. Ever."}</p>
         <form method="post" onSubmit={submit} className="mt-6 space-y-3">
-          {mode === "sign-up" && <div className="space-y-1.5"><Label htmlFor="name">Name</Label><Input id="name" name="name" autoComplete="name" /></div>}
+          {mode === "sign-up" && <div className="space-y-1.5"><Label htmlFor="name">Name</Label><Input id="name" name="name" autoComplete="name" maxLength={60} className="text-base" /></div>}
           {mode === "sign-up" ? (
-            <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" required autoComplete="email" /></div>
+            <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" inputMode="email" required autoComplete="email" autoCapitalize="none" className="text-base" /></div>
           ) : (
             <div className="space-y-1.5">
               <Label htmlFor="identifier">Username or email</Label>
@@ -61,8 +70,10 @@ export function AuthForm({ mode, next: rawNext }: { mode: "sign-in" | "sign-up";
               required
               {...(mode === "sign-up" ? { minLength: 8 } : {})}
               autoComplete={mode === "sign-in" ? "current-password" : "new-password"}
+              maxLength={128}
               className="text-base"
             />
+            {mode === "sign-up" && <p className="text-xs text-muted-foreground">At least {PASSWORD_MIN} characters.</p>}
           </div>
           <Button type="submit" className="h-10 w-full active:translate-y-px" disabled={loading}>{loading ? "…" : mode === "sign-in" ? "Sign in" : "Create account"}</Button>
         </form>

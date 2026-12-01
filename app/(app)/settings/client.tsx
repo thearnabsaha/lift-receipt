@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Copy, Download, KeyRound, LogOut } from "lucide-react";
+import { Copy, Download, KeyRound } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { playSetDone, testSound } from "@/lib/sound";
@@ -10,11 +10,11 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { createApiKeyAction, revokeApiKeyAction, updateSettingsAction } from "@/app/actions";
-import { authClient } from "@/lib/auth-client";
 import { usePref, setPref, useVolume, setVolume, useIdleHours, setIdleHours } from "@/lib/prefs";
 import { ImportRow, BackupRows } from "./data-tools";
 import { ShortcutsSection } from "./shortcuts";
 import { NotificationsSection } from "./notifications";
+import { AccountSection } from "./account";
 
 type Key = { id: string; name: string; prefix: string; createdAt: string; lastUsedAt: string | null; revokedAt: string | null };
 
@@ -44,7 +44,7 @@ function TzRow({ value, onChange }: { value: string | null; onChange: (v: string
   );
 }
 
-export function SettingsClient({ settings, keys, mcpUrl, email, routines }: { routines: { id: string; name: string }[]; settings: { unit: "kg" | "lb"; lengthUnit: "cm" | "in"; timezoneOverride: string | null }; keys: Key[]; mcpUrl: string; email: string }) {
+export function SettingsClient({ settings, keys, mcpUrl, me, routines }: { me: { name: string; email: string; username: string | null }; routines: { id: string; name: string }[]; settings: { unit: "kg" | "lb"; lengthUnit: "cm" | "in"; timezoneOverride: string | null }; keys: Key[]; mcpUrl: string }) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const [s, setS] = useState(settings);
@@ -128,11 +128,7 @@ export function SettingsClient({ settings, keys, mcpUrl, email, routines }: { ro
         </div>
       </section>
 
-      <section><p className="mono-label mb-2">Account</p>
-        <div className="rounded-xl border bg-card">
-          <Row title={email} desc="Signed in"><Button variant="outline" size="sm" onClick={async () => { await authClient.signOut(); router.push("/"); router.refresh(); }}><LogOut className="size-4" />Sign out</Button></Row>
-        </div>
-      </section>
+      <AccountSection me={me} Row={Row} />
 
       <section><p className="mono-label mb-2">About</p>
         <div className="space-y-1 rounded-xl border bg-card p-4 text-sm text-muted-foreground">
