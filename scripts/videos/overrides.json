@@ -1,0 +1,9 @@
+{
+  "_why": "Human review of pick.py output. block = never use (off-topic, wrong variation, low-quality channel); prefer = take these first for that exercise.",
+  "block": ["N45F6bYuspY", "Bk4-YooAZ50", "kYw-bfn4sZw", "0s43OAV1Lks", "7vbNMc3-CV8", "eN_DULy_dlg", "3mGw7s3pQGc", "L1gTlZB6UcU", "NyO5y-G5Ceg"],
+  "prefer": {
+    "bi_bench-press-dumbbell": ["KbAB7hbiyGA"],
+    "bi_chest-fly-machine": ["K15uV7lcNqs"],
+    "bi_push-up": ["FgO5YSq2IaA"]
+  }
+}
