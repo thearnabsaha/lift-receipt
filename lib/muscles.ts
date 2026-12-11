@@ -56,9 +56,38 @@ const BY_NAME: [RegExp, RMap][] = [
   [/hammer|reverse curl|wrist|farmer|dead hang/i, m(["forearm"], ["biceps"])],
   [/calf/i, m(["calves"])],
 ];
+/**
+ * Extra name patterns, only used when the muscle field gives nothing (custom / imported exercises saved as
+ * "Other", or an exercise that no longer exists). They never override a real muscle field, so built-ins keep
+ * their existing mapping.
+ */
+const BY_NAME_FALLBACK: [RegExp, RMap][] = [
+  [/squat/i, BY_MUSCLE.quads],
+  [/leg press|wall sit|quad/i, BY_MUSCLE.quads],
+  [/leg raise|knee raise|sit ?up|crunch|plank|\babs?\b|core|rollout|dead bug|hollow|dragon flag|mountain climber|toe touch|flutter/i, BY_MUSCLE.core],
+  [/shoulder press|overhead press|military press|arnold|\bdelt|shoulder|handstand|pike push/i, BY_MUSCLE.shoulders],
+  [/bench|chest|\bflye?s?\b|pec|push ?ups?/i, BY_MUSCLE.chest],
+  [/pulldown|pull-down|\blats?\b|\bchin/i, BY_MUSCLE.back],
+  [/\bback\b/i, BY_MUSCLE.back],
+  [/hamstring/i, BY_MUSCLE.hamstrings],
+  [/glute|\bhips?\b/i, BY_MUSCLE.glutes],
+  [/triceps|push ?down|skull ?crusher/i, BY_MUSCLE.triceps],
+  [/biceps|curl/i, BY_MUSCLE.biceps],
+  [/forearm|grip/i, BY_MUSCLE.forearms],
+  [/trap/i, m(["trapezius"], ["forearm"])],
+  [/rowing/i, m(["upper-back"], ["biceps", "quadriceps", "hamstring"])],
+  [/burpee|clean|snatch|thruster|turkish|sled|battle rope|box jump|full body/i, BY_MUSCLE["full body"]],
+  [/run|jog|treadmill|cycl|bike|spin|elliptical|stair|jump rope|swim|walk|cardio|sprint/i, BY_MUSCLE["full body"]],
+];
 export function regionsFor(name: string, muscle: string | null | undefined): RMap {
-  if (muscle && muscle.toLowerCase() !== "cardio") for (const [re, r] of BY_NAME) if (re.test(name)) return r;
-  return BY_MUSCLE[(muscle ?? "").toLowerCase()] ?? BY_MUSCLE.other;
+  const mu = (muscle ?? "").trim().toLowerCase();
+  if (mu !== "cardio") for (const [re, r] of BY_NAME) if (re.test(name)) return r;
+  const base = BY_MUSCLE[mu];
+  if (base && base.primary.length) return base;
+  // No usable muscle field (Other, missing, unknown, or Cardio): infer from the name so the exercise still counts.
+  for (const [re, r] of [...(mu === "cardio" ? [] : BY_NAME), ...BY_NAME_FALLBACK]) if (re.test(name)) return r;
+  // Cardio with an unrecognised name still trains the legs; anything else unknown counts as full body.
+  return mu === "cardio" ? BY_MUSCLE["full body"] : m(["quadriceps", "gluteal", "deltoids"], ["trapezius", "hamstring", "upper-back", "abs"]);
 }
 
 export type MuscleStat = { region: Region; name: string; sets: number; volume: number; lastTrained: string | null; top: { name: string; sets: number }[] };
