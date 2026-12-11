@@ -211,8 +211,10 @@ export function WorkoutEditor({ mode, initial, exercises, prev }: { mode: Mode; 
   const idleOpen = live && !finish && !routinePrompt && !idleBusy && !saving && isIdle(st, idleHours, now);
   const cols = cn("grid items-center gap-1.5 text-center", showRpe ? "grid-cols-[2rem_1fr_4.2rem_3.6rem_2.8rem_2.25rem] sm:grid-cols-[2.25rem_1fr_5rem_4.5rem_3.5rem_2.5rem]" : "grid-cols-[2rem_1fr_4.6rem_4rem_2.25rem] sm:grid-cols-[2.25rem_1fr_5.5rem_5rem_2.5rem]");
   const elapsed = now - new Date(st.startedAt).getTime();
-  const doneSets = st.exercises.reduce((a, e) => a + e.sets.filter((s) => s.done).length, 0);
-  const volume = st.exercises.reduce((a, e) => a + e.sets.filter((s) => s.done && s.type !== "warmup").reduce((b, s) => b + (Number(s.weight) || 0) * (Number(s.reps) || 0), 0), 0);
+  const working = st.exercises.flatMap((e) => e.sets.filter((s) => s.done && s.type !== "warmup"));
+  const doneSets = working.length; // warm-ups excluded, same as History and the finish screen
+  const volume = working.reduce((b, s) => b + (Number(s.weight) || 0) * (Number(s.reps) || 0), 0);
+  const liveReps = working.reduce((b, s) => b + (Number(s.reps) || 0), 0);
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -250,7 +252,9 @@ export function WorkoutEditor({ mode, initial, exercises, prev }: { mode: Mode; 
       {live && (
         <div className="mb-4 grid grid-cols-3 rounded-xl border bg-card px-4 py-3 text-center">
           <div><p className="mono-label">Duration</p><p className="font-semibold tabular-nums">{formatDuration(elapsed)}</p></div>
-          <div><p className="mono-label">Volume</p><p className="font-semibold tabular-nums">{Math.round(volume).toLocaleString()}<span className="ml-0.5 text-xs text-muted-foreground">{unit}</span></p></div>
+          {volume <= 0 && liveReps > 0
+            ? <div><p className="mono-label">Reps</p><p className="font-semibold tabular-nums">{liveReps.toLocaleString()}</p></div>
+            : <div><p className="mono-label">Volume</p><p className="font-semibold tabular-nums">{Math.round(volume).toLocaleString()}<span className="ml-0.5 text-xs text-muted-foreground">{unit}</span></p></div>}
           <div><p className="mono-label">Sets</p><p className="font-semibold tabular-nums">{doneSets}</p></div>
         </div>
       )}

@@ -11,9 +11,20 @@ export function bestsFrom(prior: Pick<W, "exercises">[]) {
 export function prsAgainst(all: W[], w: W) {
   const best = bestsFrom(all.filter((p) => p.id !== w.id && +p.startedAt < +w.startedAt));
   // No earlier session of this exercise = baseline (first log), never a PR — same rule as prTimeline.
-  return w.exercises.map((e) => { const b = best.get(e.exerciseId); return b && (b.maxWeight || b.maxReps) ? setPRs(e.sets, b) : {}; });
+  // The same exercise added twice in one workout: the second entry is measured against the first too.
+  return w.exercises.map((e) => {
+    const b = best.get(e.exerciseId);
+    const r = b && (b.maxWeight || b.maxBwReps) ? setPRs(e.sets, b) : {};
+    if (b) best.set(e.exerciseId, bestOf(e.sets, b));
+    return r;
+  });
 }
-export const prCount = (r: ReturnType<typeof prsAgainst>) => r.reduce((a, m) => a + Object.keys(m).length, 0);
+/** PRs in a workout = distinct (exercise, kind) pairs, the same unit the Records timeline counts. Pass the workout's exercises so a repeated exercise counts once. */
+export const prCount = (r: ReturnType<typeof prsAgainst>, exs?: { exerciseId: string }[]) => {
+  const seen = new Set<string>();
+  r.forEach((m, i) => { for (const kinds of Object.values(m)) for (const k of kinds) seen.add(`${exs?.[i]?.exerciseId ?? i}:${k}`); });
+  return seen.size;
+};
 
 export type PREvent = {
   workoutId: string; workoutName: string; date: Date; exerciseId: string; exercise: string; kind: PRKind;
@@ -45,7 +56,7 @@ export function prTimeline(workouts: W[]): { events: PREvent[]; current: Current
       if (v > c.bestVolume) { c.bestVolume = v; c.bestVolumeSet = { weight: wt, reps: r }; c.bestVolumeDate = w.startedAt; }
       c.maxReps = Math.max(c.maxReps, r);
     }
-    if (!prior || !(prior.maxWeight || prior.maxReps)) {
+    if (!prior || !(prior.maxWeight || prior.maxBwReps)) {
       const values: Baseline["values"] = {};
       const put = (k: PRKind, v: number, st: { weight: number | null; reps: number | null }) => { if (v > 0 && v > (values[k]?.value ?? 0)) values[k] = { value: v, set: st }; };
       for (const st of e.sets.filter(countsForStats)) {
@@ -61,7 +72,7 @@ export function prTimeline(workouts: W[]): { events: PREvent[]; current: Current
         const s = e.sets[+i];
         for (const k of kinds) {
           const value = k === "weight" ? s.weight ?? 0 : k === "e1rm" ? e1rm(s.weight, s.reps) : k === "volume" ? setVolume(s) : s.reps ?? 0;
-          const previous = k === "weight" ? prior.maxWeight : k === "e1rm" ? prior.bestE1rm : k === "volume" ? prior.bestSetVolume : prior.maxReps;
+          const previous = k === "weight" ? prior.maxWeight : k === "e1rm" ? prior.bestE1rm : k === "volume" ? prior.bestSetVolume : prior.maxBwReps;
           if (previous <= 0) continue;
           const t = top.get(k);
           if (!t || value > t.value) top.set(k, { workoutId: w.id, workoutName: w.name ?? "", date: w.startedAt, exerciseId: e.exerciseId, exercise: c.exercise, kind: k, value, previous, set: { weight: s.weight, reps: s.reps } });

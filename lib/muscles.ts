@@ -1,6 +1,7 @@
 // Exercise → muscle-region mapping and per-muscle aggregation (pure; shared by UI + MCP).
 import type { WorkoutExercise } from "./db/schema";
 import { countsForStats, setVolume } from "./calc";
+import { localDateKey, zonedMidnight } from "./tz";
 
 export const REGIONS = [
   "chest", "deltoids", "trapezius", "upper-back", "lower-back", "biceps", "triceps", "forearm",
@@ -93,6 +94,17 @@ export function regionsFor(name: string, muscle: string | null | undefined): RMa
 export type MuscleStat = { region: Region; name: string; sets: number; volume: number; lastTrained: string | null; top: { name: string; sets: number }[] };
 export const PERIODS = { "7d": 7, "30d": 30, "90d": 90, all: null } as const;
 export type Period = keyof typeof PERIODS;
+/**
+ * First instant of a period in the user's zone: "7D" = today plus the 6 previous local calendar days, from local
+ * midnight (not a rolling 7x24 h window, which dropped a workout done earlier in the day 7 days ago). null = all time.
+ */
+export function periodStart(period: Period, tz: string, now = new Date()): Date | null {
+  const days = PERIODS[period];
+  if (!days) return null;
+  const [y, m, d] = localDateKey(now, tz).split("-").map(Number);
+  const c = new Date(Date.UTC(y, m - 1, d - (days - 1)));
+  return zonedMidnight(c.getUTCFullYear(), c.getUTCMonth() + 1, c.getUTCDate(), tz);
+}
 
 /** Primary muscles get 1 set per working set, secondaries 0.5. Warm-ups and unticked sets excluded. Volume in kg. */
 export function muscleBalance(workouts: { startedAt: Date; exercises: WorkoutExercise[] }[], muscleOf: (exerciseId: string) => string | undefined): MuscleStat[] {

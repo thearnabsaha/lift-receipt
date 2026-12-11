@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Check, Clock, Dumbbell, Share, Trophy, X } from "lucide-react";
 import { toast } from "sonner";
-import { e1rm, toDisplay, workoutVolume, countsForStats } from "@/lib/calc";
+import { bestSetOf, toDisplay, workoutVolumeDisplay, countsForStats } from "@/lib/calc";
 import type { WorkoutExercise } from "@/lib/db/schema";
 import { playFinish } from "@/lib/sound";
 
@@ -12,12 +12,10 @@ export const ordinal = (n: number) => { const s = ["th", "st", "nd", "rd"], v = 
 export const shortDur = (ms: number) => { const m = Math.max(1, Math.round(ms / 60000)); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`; };
 const fmtNum = (n: number) => (Math.round(n * 10) / 10).toLocaleString(undefined, { maximumFractionDigits: 1 });
 
-export function bestSet(e: WorkoutExercise) {
-  const sets = e.sets.filter(countsForStats);
-  let b = sets[0] ?? null;
-  for (const s of sets) if (e1rm(s.weight, s.reps) > e1rm(b!.weight, b!.reps) || (b!.weight == null && (s.reps ?? 0) > (b!.reps ?? 0))) b = s;
-  return b;
-}
+/** Best working set (highest e1RM, then heaviest, then most reps; bodyweight sets pick the most reps). */
+export const bestSet = (e: WorkoutExercise) => bestSetOf(e.sets);
+/** Working sets: ticked and not warm-ups, the same count History and the MCP tools report. */
+const working = (e: WorkoutExercise) => e.sets.filter(countsForStats).length;
 
 export function FinishScreen({ s, onClose }: { s: FinishSummary; onClose: () => void }) {
   const card = useRef<HTMLDivElement>(null);
@@ -26,11 +24,12 @@ export function FinishScreen({ s, onClose }: { s: FinishSummary; onClose: () => 
     document.body.style.overflow = "hidden"; return () => { document.body.style.overflow = ""; };
   }, []);
   const exs = s.exercises.filter((e) => e.sets.some(countsForStats) || e.sets.some((x) => x.done));
-  const vol = toDisplay(workoutVolume(s.exercises), s.unit) ?? 0;
+  const vd = workoutVolumeDisplay(s.exercises, s.unit);
+  const volText = `${vd.value} ${vd.suffix}`;
   const d0 = new Date(s.startedAt);
   const dateStr = `${d0.toLocaleDateString("en-GB", { weekday: "long" })}, ${d0.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`;
   const fmtSet = (x: ReturnType<typeof bestSet>) => !x ? "—" : x.weight != null && x.weight > 0 ? `${fmtNum(toDisplay(x.weight, s.unit) ?? 0)} ${s.unit} × ${x.reps ?? 0}` : `${x.reps ?? 0} reps`;
-  const text = () => [`${s.name} — ${dateStr}`, `${shortDur(+new Date(s.endedAt) - +new Date(s.startedAt))} · ${fmtNum(vol)} ${s.unit} · ${s.prs ?? 0} PRs`, "", ...exs.map((e) => `${e.sets.filter((x) => x.done).length} × ${e.name}: ${fmtSet(bestSet(e))}`), "", "Fortis"].join("\n");
+  const text = () => [`${s.name} — ${dateStr}`, `${shortDur(+new Date(s.endedAt) - +new Date(s.startedAt))} · ${volText} · ${s.prs ?? 0} PRs`, "", ...exs.map((e) => `${working(e)} × ${e.name}: ${fmtSet(bestSet(e))}`), "", "Fortis"].join("\n");
 
   const share = async () => {
     try {
@@ -46,7 +45,7 @@ export function FinishScreen({ s, onClose }: { s: FinishSummary; onClose: () => 
   };
 
   const dur = shortDur(+new Date(s.endedAt) - +new Date(s.startedAt));
-  const sets = exs.reduce((a, e) => a + e.sets.filter((x) => x.done).length, 0);
+  const sets = exs.reduce((a, e) => a + working(e), 0);
   const pr = new Set(s.prEx ?? []);
   const iconBtn = "flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground active:translate-y-px";
   return (
@@ -74,7 +73,7 @@ export function FinishScreen({ s, onClose }: { s: FinishSummary; onClose: () => 
               <p className="text-sm text-muted-foreground">{dateStr}</p>
 
               <div className="mt-5 grid grid-cols-3 border-y border-dashed py-3.5 text-center">
-                {[{ I: Clock, v: dur, l: "Time" }, { I: Dumbbell, v: `${fmtNum(vol)} ${s.unit}`, l: "Volume" }, { I: Trophy, v: String(s.prs ?? 0), l: s.prs === 1 ? "PR" : "PRs" }].map(({ I, v, l }) => (
+                {[{ I: Clock, v: dur, l: "Time" }, { I: Dumbbell, v: volText, l: vd.bodyweight ? "Reps" : "Volume" }, { I: Trophy, v: String(s.prs ?? 0), l: s.prs === 1 ? "PR" : "PRs" }].map(({ I, v, l }) => (
                   <div key={l} className="flex flex-col items-center gap-1">
                     <span className="flex items-center gap-1.5 font-mono text-[15px] tabular-nums"><I className="size-3.5 shrink-0 text-muted-foreground" />{v}</span>
                     <span className="mono-label text-[9px]">{l}</span>
@@ -86,7 +85,7 @@ export function FinishScreen({ s, onClose }: { s: FinishSummary; onClose: () => 
               <ul className="mt-2 space-y-2 text-sm">
                 {exs.map((e, i) => (
                   <li key={i} className="flex items-baseline gap-3">
-                    <span className="w-6 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{e.sets.filter((x) => x.done).length}×</span>
+                    <span className="w-6 shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{working(e)}×</span>
                     <span className="min-w-0 flex-1 truncate">{e.name}</span>
                     {pr.has(e.exerciseId) && <span className="shrink-0 rounded-full border border-amber-500/40 px-1.5 py-px font-mono text-[9px] font-medium uppercase tracking-wider text-amber-600 dark:text-amber-400" aria-label="Personal record">PR</span>}
                     <span className="shrink-0 text-right font-mono tabular-nums">{fmtSet(bestSet(e))}</span>

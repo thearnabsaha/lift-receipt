@@ -1,4 +1,5 @@
 "use server";
+import { prCount } from "@/lib/prs";
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import * as svc from "@/lib/services";
@@ -16,7 +17,7 @@ export async function saveWorkoutAction(input: Parameters<typeof svc.saveWorkout
   try {
     count = await svc.workoutCount(u.id);
     const pr = await svc.workoutPRs(u.id, { id: w.id, startedAt: w.startedAt, exercises: w.exercises });
-    prs = pr.reduce((a, m) => a + Object.keys(m).length, 0);
+    prs = prCount(pr, w.exercises);
     prEx = w.exercises.filter((_, i) => Object.keys(pr[i] ?? {}).length > 0).map((e) => e.exerciseId);
   } catch {}
   return done({ id: w.id, count, prs, prEx }) as { id: string; count: number | null; prs: number | null; prEx: string[] };

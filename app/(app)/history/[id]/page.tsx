@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Pencil, Trophy } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { getSettings, getWorkout, userTz, workoutPRs } from "@/lib/services";
-import { e1rm, toDisplay, workoutSetCount, workoutVolume, round } from "@/lib/calc";
+import { e1rm, isBodyweightSet, toDisplay, workoutSetCount, workoutVolumeDisplay, round } from "@/lib/calc";
+import { prCount as countPRs } from "@/lib/prs";
 import { Button } from "@/components/ui/button";
 import { setLabel } from "@/lib/editor";
 import { DeleteWorkout } from "./delete";
@@ -19,7 +20,8 @@ export default async function WorkoutDetail({ params }: PageProps<"/history/[id]
   if (!w) notFound();
   const unit = s.unit as "kg" | "lb";
   const prs = await workoutPRs(u.id, w);
-  const prCount = prs.reduce((a, p) => a + Object.keys(p).length, 0);
+  const prCount = countPRs(prs, w.exercises);
+  const vol = workoutVolumeDisplay(w.exercises, unit);
   const dur = w.endedAt ? Math.round((+w.endedAt - +w.startedAt) / 60000) : null;
   return (
     <div className="mx-auto max-w-xl">
@@ -48,7 +50,7 @@ export default async function WorkoutDetail({ params }: PageProps<"/history/[id]
                 {e.sets.map((st, si) => (
                   <div key={si} className="flex items-center gap-2">
                     <span className="w-6 text-muted-foreground">{setLabel(e.sets, si)}</span>
-                    <span className="flex-1 tabular-nums">{st.weight != null ? `${toDisplay(st.weight, unit)} ${unit}` : "BW"} × {st.reps ?? "-"}{st.rpe ? ` @${st.rpe}` : ""}</span>
+                    <span className="flex-1 tabular-nums">{!isBodyweightSet(st) ? `${toDisplay(st.weight, unit)} ${unit}` : "BW"} × {st.reps ?? "-"}{st.rpe ? ` @${st.rpe}` : ""}</span>
                     {prs[i][si]?.map((k) => <span key={k} className="inline-flex items-center gap-0.5 rounded-full bg-amber-400/15 px-1.5 text-[10px] uppercase text-amber-600 dark:text-amber-400"><Trophy className="size-2.5" />{PR_LABEL[k]}</span>)}
                     <span className="w-16 text-right text-xs text-muted-foreground tabular-nums">{st.weight && st.reps ? `${round(toDisplay(e1rm(st.weight, st.reps), unit)!, 0)}` : ""}</span>
                   </div>
@@ -62,7 +64,7 @@ export default async function WorkoutDetail({ params }: PageProps<"/history/[id]
           <div className="flex justify-between"><span className="text-muted-foreground">DURATION</span><span>{dur != null ? `${dur} min` : "—"}</span></div>
           <div className="flex justify-between"><span className="text-muted-foreground">SETS</span><span>{workoutSetCount(w.exercises)}</span></div>
           <div className="flex justify-between"><span className="text-muted-foreground">PRS</span><span>{prCount}</span></div>
-          <div className="flex justify-between text-base font-semibold"><span>TOTAL VOLUME</span><span>{Math.round(toDisplay(workoutVolume(w.exercises), unit)!).toLocaleString()} {unit}</span></div>
+          <div className="flex justify-between text-base font-semibold"><span>{vol.bodyweight ? "TOTAL REPS" : "TOTAL VOLUME"}</span><span>{vol.value} {vol.suffix}</span></div>
         </div>
       </article>
     </div>

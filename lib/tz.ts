@@ -60,3 +60,21 @@ export function addWeeks(monday: Date, n: number, tz: string) {
   const c = new Date(Date.UTC(p.y, p.m - 1, p.d + 7 * n));
   return zonedMidnight(c.getUTCFullYear(), c.getUTCMonth() + 1, c.getUTCDate(), tz);
 }
+
+/**
+ * Parse an API date bound. A plain "YYYY-MM-DD" means that local day in tz: start of day for a lower bound, the last
+ * millisecond of the day for an upper bound (so to=2026-12-11 includes workouts on the 11th). Full ISO datetimes are
+ * taken as given. Invalid input returns undefined.
+ */
+export function parseDayBound(s: string | undefined | null, tz: string, end = false): Date | undefined {
+  if (!s) return undefined;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+  if (m) {
+    const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    if (!end) return zonedMidnight(y, mo, d, tz);
+    const n = new Date(Date.UTC(y, mo - 1, d + 1));
+    return new Date(+zonedMidnight(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), tz) - 1);
+  }
+  const t = new Date(s);
+  return isNaN(+t) ? undefined : t;
+}

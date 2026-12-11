@@ -2,6 +2,7 @@ import { createMcpHandler, withMcpAuth } from "mcp-handler";
 import { z } from "zod";
 import * as svc from "@/lib/services";
 import { round, toKg } from "@/lib/calc";
+import { isValidTz, parseDayBound } from "@/lib/tz";
 import { toShown, toStored, unitLabel } from "@/lib/measure";
 
 export const maxDuration = 60;
@@ -210,9 +211,12 @@ const handler = createMcpHandler(
     });
 
     server.registerTool("list_workouts", {
-      title: "List workouts", description: "List workouts (newest first) optionally within a date range. Volumes in kg.",
-      inputSchema: z.object({ from: z.string().optional().describe("ISO date"), to: z.string().optional().describe("ISO date"), limit: z.number().int().max(200).optional() }),
-    }, async (a, ctx) => ok((await svc.listWorkouts(uid(ctx), { from: a.from ? new Date(a.from) : undefined, to: a.to ? new Date(a.to) : undefined, limit: a.limit ?? 30 })).map(svc.summarizeWorkout)));
+      title: "List workouts", description: "List workouts (newest first) optionally within a date range. Volumes in kg; bodyweight sets add 0 kg, so reps (working reps) is included too.",
+      inputSchema: z.object({ from: z.string().optional().describe("YYYY-MM-DD (a day in the user's time zone) or ISO datetime"), to: z.string().optional().describe("YYYY-MM-DD (inclusive, a day in the user's time zone) or ISO datetime"), limit: z.number().int().max(200).optional() }),
+    }, async (a, ctx) => {
+      const u = uid(ctx); const tz = await svc.userTz(u, null);
+      return ok((await svc.listWorkouts(u, { from: parseDayBound(a.from, tz), to: parseDayBound(a.to, tz, true), limit: a.limit ?? 30 })).map(svc.summarizeWorkout));
+    });
 
     server.registerTool("get_workout", {
       title: "Get workout", description: "Full workout detail with every set (weights in kg).",
@@ -261,7 +265,7 @@ const handler = createMcpHandler(
     });
 
     server.registerTool("get_training_calendar", {
-      title: "Training calendar", description: "Days trained in the user's time zone (Monday-first weeks) with workout count, volume (kg×reps) and intensity level 1-3 (volume terciles of the user's own training days), plus thisWeek (workouts this week), currentStreak and longestStreak (consecutive weeks with ≥1 workout; the current streak stays alive until the current week ends without training) and activeWeeks. Optionally limit days to a month range.",
+      title: "Training calendar", description: "Days trained in the user's time zone (Monday-first weeks) with workout count, volume (kg×reps) and intensity level 1-3 (working-set terciles of the user's own training days), plus thisWeek (workouts this week), currentStreak and longestStreak (consecutive weeks with ≥1 workout; the current streak stays alive until the current week ends without training) and activeWeeks. Optionally limit days to a month range.",
       inputSchema: z.object({ from: z.string().regex(/^\d{4}-\d{2}$/).optional().describe("First month YYYY-MM"), to: z.string().regex(/^\d{4}-\d{2}$/).optional().describe("Last month YYYY-MM") }),
     }, async (a, ctx) => ok(await svc.trainingCalendar(uid(ctx), a)));
 
@@ -349,7 +353,7 @@ const handler = createMcpHandler(
     server.registerTool("get_weekly_summary", {
       title: "Weekly summary", description: "Summary of one Mon–Sun week (default: last full week; pass any date inside a week, e.g. today, for 'this week so far'): sessions, volume (kg), working sets, minutes, new PRs, best lift (highest e1RM set), previous week and % change, most-trained and untrained muscles, and a plain-English `recap` line. Volume in kg; `recap` uses the user’s unit. Week boundaries use the user’s time zone (Settings override, else device zone from their last app visit, else Asia/Kolkata) unless `timezone` is given.",
       inputSchema: z.object({ weekStart: z.string().optional().describe("ISO date inside the wanted week"), timezone: z.string().optional().describe("IANA zone, e.g. Europe/Berlin; default: the user’s zone"), tzOffsetMinutes: z.number().int().optional().describe("Deprecated: fixed minutes east of UTC (use timezone)") }),
-    }, async (a, ctx) => ok(await svc.getWeeklySummary(uid(ctx), { weekStart: a.weekStart ? new Date(a.weekStart) : undefined, timezone: a.timezone, tzOffsetMin: a.tzOffsetMinutes })));
+    }, async (a, ctx) => ok(await svc.getWeeklySummary(uid(ctx), { weekStart: a.weekStart ? parseDayBound(a.weekStart, isValidTz(a.timezone) ? a.timezone : await svc.userTz(uid(ctx), null)) : undefined, timezone: a.timezone, tzOffsetMin: a.tzOffsetMinutes })));
 
     server.registerTool("get_coaching_context", {
       title: "Coaching context", description: "Compact snapshot for coaching, in one call: unit, last workouts, 6-week volume trend, per-exercise session trend over 6 weeks (best set + e1RM, in the user's unit), 30-day muscle balance, top PRs, routines, latest body measurements, favourites. Call this first before planning or reviewing training.",

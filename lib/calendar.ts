@@ -44,15 +44,18 @@ export function weekStreaks(weeks: Set<string>, thisMonday: string) {
 }
 
 /** Intensity 1–3 by day volume relative to the user's own distribution (terciles of training days; count if no volume). */
-export function buildCalendar(ws: { startedAt: Date; volume: number }[], tz: string, now = new Date()): TrainingCalendar {
-  const acc: Record<string, { count: number; volume: number }> = {};
-  for (const w of ws) { const k = localDateKey(w.startedAt, tz); const a = (acc[k] ??= { count: 0, volume: 0 }); a.count++; a.volume += w.volume || 0; }
-  const score = (d: { count: number; volume: number }) => d.volume > 0 ? d.volume : d.count * 1e-6;
+/** Intensity: by working sets when every workout passes sets (so a 40-set bodyweight day isn't ranked below a light
+ *  weighted one), else by volume (count if no volume). */
+export function buildCalendar(ws: { startedAt: Date; volume: number; sets?: number }[], tz: string, now = new Date()): TrainingCalendar {
+  const acc: Record<string, { count: number; volume: number; sets: number }> = {};
+  const bySets = ws.length > 0 && ws.every((w) => typeof w.sets === "number");
+  for (const w of ws) { const k = localDateKey(w.startedAt, tz); const a = (acc[k] ??= { count: 0, volume: 0, sets: 0 }); a.count++; a.volume += w.volume || 0; a.sets += w.sets || 0; }
+  const score = (d: { count: number; volume: number; sets: number }) => bySets ? d.sets + d.count * 1e-6 : d.volume > 0 ? d.volume : d.count * 1e-6;
   const sorted = Object.values(acc).map(score).sort((a, b) => a - b);
   const q = (p: number) => sorted[Math.min(sorted.length - 1, Math.floor(p * sorted.length))] ?? 0;
   const [t1, t2] = [q(1 / 3), q(2 / 3)];
   const days: Record<string, CalDay> = {};
-  for (const [k, d] of Object.entries(acc)) { const s = score(d); days[k] = { ...d, volume: Math.round(d.volume), level: sorted.length < 3 ? 2 : s >= t2 ? 3 : s >= t1 ? 2 : 1 }; }
+  for (const [k, d] of Object.entries(acc)) { const s = score(d); days[k] = { count: d.count, volume: Math.round(d.volume), level: sorted.length < 3 ? 2 : s >= t2 ? 3 : s >= t1 ? 2 : 1 }; }
   const today = localDateKey(now, tz), mon = weekOf(today);
   const weeks = new Set(Object.keys(days).map(weekOf));
   const { current, longest } = weekStreaks(weeks, mon);

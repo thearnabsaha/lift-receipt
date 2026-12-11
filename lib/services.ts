@@ -6,8 +6,8 @@ import { z } from "zod";
 import { db, schema } from "./db";
 import type { WorkoutExercise } from "./db/schema";
 import { prsAgainst, prTimeline } from "./prs";
-import { bestOf, e1rm, round, workoutSetCount, workoutVolume, countsForStats, setVolume } from "./calc";
-import { muscleBalance, PERIODS, type Period } from "./muscles";
+import { bestOf, e1rm, round, workoutReps, workoutSetCount, workoutVolume, countsForStats, setVolume } from "./calc";
+import { muscleBalance, periodStart, type Period } from "./muscles";
 import { BUILTIN_EXERCISES, builtinId } from "./data/exercises";
 import { mondayOf, summarizeWeek, offsetToTz } from "./weekly";
 import { addWeeks, defaultTz, isValidTz, localDateKey, mondayOfTz } from "./tz";
@@ -254,7 +254,7 @@ export function summarizeWorkout(w: typeof workout.$inferSelect) {
     id: w.id, name: w.name, startedAt: w.startedAt, endedAt: w.endedAt,
     durationMin: w.endedAt ? Math.round((+w.endedAt - +w.startedAt) / 60000) : null,
     exercises: w.exercises.map((e) => ({ name: e.name, sets: e.sets.filter(countsForStats).length })),
-    volumeKg: round(workoutVolume(w.exercises), 1), sets: workoutSetCount(w.exercises),
+    volumeKg: round(workoutVolume(w.exercises), 1), sets: workoutSetCount(w.exercises), reps: workoutReps(w.exercises),
   };
 }
 
@@ -268,28 +268,31 @@ export async function exerciseHistory(userId: string, exerciseId: string) {
       workoutId: w.id, workoutName: w.name, date: w.startedAt, sets,
       maxWeight: b.maxWeight, bestE1rm: round(b.bestE1rm, 1),
       volume: round(sets.filter(countsForStats).reduce((a, s) => a + setVolume(s), 0), 1), maxReps: b.maxReps,
+      reps: sets.filter(countsForStats).reduce((a, s) => a + Math.max(0, s.reps ?? 0), 0),
     };
   });
 }
 
 export async function personalRecords(userId: string, exerciseId?: string) {
   const all = await db.select().from(workout).where(eq(workout.userId, userId)).orderBy(asc(workout.startedAt));
-  const recs = new Map<string, { exerciseId: string; name: string; maxWeight: number; maxWeightDate?: Date; bestE1rm: number; bestE1rmDate?: Date; bestSetVolume: number; maxReps: number; repMaxes: Record<number, number> }>();
+  const recs = new Map<string, { exerciseId: string; name: string; maxWeight: number; maxWeightDate?: Date; bestE1rm: number; bestE1rmDate?: Date; bestSetVolume: number; maxReps: number; maxBwReps: number; repMaxes: Record<number, number> }>();
   for (const w of all) for (const e of w.exercises) {
     if (exerciseId && e.exerciseId !== exerciseId) continue;
-    const r = recs.get(e.exerciseId) ?? { exerciseId: e.exerciseId, name: e.name, maxWeight: 0, bestE1rm: 0, bestSetVolume: 0, maxReps: 0, repMaxes: {} };
+    const r = recs.get(e.exerciseId) ?? { exerciseId: e.exerciseId, name: e.name, maxWeight: 0, bestE1rm: 0, bestSetVolume: 0, maxReps: 0, maxBwReps: 0, repMaxes: {} };
+    r.name = e.name || r.name; // latest name wins
     for (const s of e.sets.filter(countsForStats)) {
       const wt = s.weight ?? 0, reps = s.reps ?? 0;
       if (wt > r.maxWeight) { r.maxWeight = wt; r.maxWeightDate = w.startedAt; }
       const est = e1rm(wt, reps);
-      if (est > r.bestE1rm) { r.bestE1rm = round(est, 1); r.bestE1rmDate = w.startedAt; }
+      if (est > r.bestE1rm + 1e-9) { r.bestE1rm = est; r.bestE1rmDate = w.startedAt; }
       r.bestSetVolume = Math.max(r.bestSetVolume, wt * reps);
       r.maxReps = Math.max(r.maxReps, reps);
-      if (reps >= 1 && reps <= 12) r.repMaxes[reps] = Math.max(r.repMaxes[reps] ?? 0, wt);
+      if (wt <= 0) r.maxBwReps = Math.max(r.maxBwReps, reps);
+      else if (reps >= 1 && reps <= 12) r.repMaxes[reps] = Math.max(r.repMaxes[reps] ?? 0, wt);
     }
     recs.set(e.exerciseId, r);
   }
-  return [...recs.values()].sort((a, b) => b.bestE1rm - a.bestE1rm);
+  return [...recs.values()].map((r) => ({ ...r, bestE1rm: round(r.bestE1rm, 1) })).sort((a, b) => b.bestE1rm - a.bestE1rm || b.maxBwReps - a.maxBwReps);
 }
 
 /** Chronological PR feed (newest first) + current records, one pass over all workouts. */
@@ -323,6 +326,7 @@ export async function getStats(userId: string, tzIn?: string | null) {
   const all = await listWorkouts(userId, { limit: 5000 });
   const totalVolume = all.reduce((a, w) => a + workoutVolume(w.exercises), 0);
   const totalSets = all.reduce((a, w) => a + workoutSetCount(w.exercises), 0);
+  const totalReps = all.reduce((a, w) => a + workoutReps(w.exercises), 0);
   const totalMin = all.reduce((a, w) => a + (w.endedAt ? (+w.endedAt - +w.startedAt) / 60000 : 0), 0);
   const freq = new Map<string, { name: string; count: number }>();
   for (const w of all) for (const e of w.exercises) { const f = freq.get(e.exerciseId) ?? { name: e.name, count: 0 }; f.count++; freq.set(e.exerciseId, f); }
@@ -333,7 +337,7 @@ export async function getStats(userId: string, tzIn?: string | null) {
   while (weeksSet.has(+cur)) { streak++; cur = addWeeks(cur, -1, tz); }
   const thisWeek = all.filter((w) => weekStart(w.startedAt).getTime() === weekStart(new Date()).getTime()).length;
   return {
-    totalWorkouts: all.length, totalVolumeKg: Math.round(totalVolume), totalSets, totalHours: round(totalMin / 60, 1),
+    totalWorkouts: all.length, totalVolumeKg: Math.round(totalVolume), totalSets, totalReps, totalHours: round(totalMin / 60, 1),
     weekStreak: streak, workoutsThisWeek: thisWeek, lastWorkout: all[0] ? { id: all[0].id, name: all[0].name, date: all[0].startedAt } : null,
     topExercises: [...freq.values()].sort((a, b) => b.count - a.count).slice(0, 5),
   };
@@ -576,20 +580,22 @@ export async function getCoachingContext(userId: string) {
     getSettings(userId), sessionsByExercise(userId, sixW), getMuscleBalance(userId, "30d"), personalRecords(userId), listRoutines(userId), listMeasurements(userId), listFavorites(userId), progressSummary(userId, 6),
   ]);
   const unit = st.unit as "kg" | "lb";
+  const tz = await userTz(userId);
+  const day = (d: Date) => localDateKey(d, tz); // the user's local calendar date, not the UTC one
   const latest: Record<string, { value: number; date: string }> = {};
-  for (const x of meas) if (!latest[x.kind]) latest[x.kind] = { value: round(x.value, 2), date: x.date.toISOString().slice(0, 10) };
+  for (const x of meas) if (!latest[x.kind]) latest[x.kind] = { value: round(x.value, 2), date: day(x.date) };
   const exercises = [...m.entries()].map(([id, v]) => ({
-    exerciseId: id, name: v.name, sessions: v.sessions.length, lastDone: v.sessions.at(-1)!.date.toISOString().slice(0, 10),
+    exerciseId: id, name: v.name, sessions: v.sessions.length, lastDone: day(v.sessions.at(-1)!.date),
     trend: v.sessions.map((s) => { const b = bestOf(s.sets); const top = s.sets.filter(countsForStats).reduce<typeof s.sets[number] | null>((a, x) => (!a || e1rm(x.weight, x.reps) > e1rm(a.weight, a.reps) ? x : a), null);
-      return { date: s.date.toISOString().slice(0, 10), bestSet: top ? `${dispW(top.weight, unit) ?? "BW"}x${top.reps ?? 0}` : null, e1rm: dispW(round(b.bestE1rm, 1), unit) }; }),
+      return { date: day(s.date), bestSet: top ? `${top.weight ? dispW(top.weight, unit) : "BW"}x${top.reps ?? 0}` : null, e1rm: dispW(round(b.bestE1rm, 1), unit) }; }),
   })).sort((a, b) => b.sessions - a.sessions);
   return {
-    unit, weightsIn: unit, generatedAt: new Date().toISOString(),
-    lastWorkouts: rows.slice(-5).reverse().map((w) => ({ name: w.name, date: w.startedAt.toISOString().slice(0, 10), sets: workoutSetCount(w.exercises) })),
+    unit, weightsIn: unit, timezone: tz, generatedAt: new Date().toISOString(),
+    lastWorkouts: rows.slice(-5).reverse().map((w) => ({ name: w.name, date: day(w.startedAt), sets: workoutSetCount(w.exercises), reps: workoutReps(w.exercises) })),
     weeklyVolume: weekly.map((w) => ({ week: w.week, workouts: w.workouts, sets: w.sets, volume: dispW(w.volumeKg, unit), minutes: w.durationMin })),
     exercises,
-    muscleBalance30d: balance.muscles.map((x) => ({ muscle: x.name, sets: x.sets, lastTrained: x.lastTrained?.slice(0, 10) ?? null })),
-    personalRecords: prs.slice(0, 15).map((p) => ({ exercise: p.name, maxWeight: dispW(p.maxWeight, unit), bestE1rm: dispW(p.bestE1rm, unit), date: p.bestE1rmDate?.toISOString().slice(0, 10) ?? null })),
+    muscleBalance30d: balance.muscles.map((x) => ({ muscle: x.name, sets: x.sets, lastTrained: x.lastTrained ? day(new Date(x.lastTrained)) : null })),
+    personalRecords: prs.slice(0, 15).map((p) => ({ exercise: p.name, maxWeight: dispW(p.maxWeight, unit), bestE1rm: dispW(p.bestE1rm, unit), maxBodyweightReps: p.maxBwReps || undefined, date: p.bestE1rmDate ? day(p.bestE1rmDate) : null })),
     routines: routines.map((r) => ({ id: r.id, name: r.name, exercises: r.exercises.map((e) => `${e.name} ${e.sets.length}x${e.sets[0]?.reps ?? "?"}`) })),
     bodyLatest: latest, bodyUnits: "bodyweight kg, bodyfat %, lengths cm",
     favorites: favs.map((f) => f.name),
@@ -605,10 +611,10 @@ export const muscleLookup = cache(async (userId: string) => {
   for (const r of rows) map.set(r.id, r.muscle);
   return map;
 });
-export async function getMuscleBalance(userId: string, period: Period = "30d") {
-  const days = PERIODS[period];
+export async function getMuscleBalance(userId: string, period: Period = "30d", tzIn?: string | null) {
+  const from = periodStart(period, await userTz(userId, tzIn));
   const conds = [eq(workout.userId, userId)];
-  if (days) conds.push(gte(workout.startedAt, new Date(Date.now() - days * 864e5)));
+  if (from) conds.push(gte(workout.startedAt, from));
   const [rows, lookup] = await Promise.all([
     db.select({ startedAt: workout.startedAt, exercises: workout.exercises }).from(workout).where(and(...conds)),
     muscleLookup(userId),
@@ -622,7 +628,7 @@ export async function trainingCalendar(userId: string, f: { from?: string; to?: 
     db.select({ startedAt: workout.startedAt, exercises: workout.exercises }).from(workout).where(eq(workout.userId, userId)),
     userTz(userId),
   ]);
-  const cal = buildCalendar(rows.map((r) => ({ startedAt: r.startedAt, volume: workoutVolume(r.exercises) })), tz);
+  const cal = buildCalendar(rows.map((r) => ({ startedAt: r.startedAt, volume: workoutVolume(r.exercises), sets: workoutSetCount(r.exercises) })), tz);
   const days = Object.fromEntries(Object.entries(cal.days).filter(([k]) => (!f.from || k.slice(0, 7) >= f.from) && (!f.to || k.slice(0, 7) <= f.to)).sort(([a], [b]) => a.localeCompare(b)));
   return { tz, weekStartsOn: "Monday", ...cal, days };
 }

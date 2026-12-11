@@ -36,7 +36,7 @@ export function summarizeWeek(all: WW[], start: Date, muscleOf: (id: string) => 
   const inR = (a: Date, b: Date) => all.filter((w) => +w.startedAt >= +a && +w.startedAt < +b);
   const week = inR(start, end), prev = inR(prevStart, start);
   const t = weekTotals(week), p = weekTotals(prev);
-  const prs = week.reduce((a, w) => a + prCount(prsAgainst(all, w)), 0);
+  const prs = week.reduce((a, w) => a + prCount(prsAgainst(all, w), w.exercises), 0);
   let best: { exercise: string; weightKg: number; reps: number; e1rmKg: number } | null = null;
   for (const w of week) for (const e of w.exercises) for (const s of e.sets.filter(countsForStats)) {
     const v = e1rm(s.weight, s.reps);

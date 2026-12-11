@@ -3,11 +3,11 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getSettings, listWorkouts, muscleLookup, userTz } from "@/lib/services";
 import { buildCalendar } from "@/lib/calendar";
-import { workoutVolume } from "@/lib/calc";
+import { workoutSetCount, workoutVolume } from "@/lib/calc";
 import { localDateKey } from "@/lib/tz";
 import type { ReactNode } from "react";
 import { MuscleMap, type MuscleData } from "@/components/muscle-map";
-import { muscleBalance, PERIODS, type Period } from "@/lib/muscles";
+import { muscleBalance, periodStart, PERIODS, type Period } from "@/lib/muscles";
 import { PageHeader, EmptyState } from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { HistoryCalendar } from "./calendar";
@@ -19,10 +19,10 @@ export const metadata = { title: "History" };
 export default async function HistoryPage({ searchParams }: PageProps<"/history">) {
   const sp = await searchParams;
   const u = await requireUser();
-  const [list, s, lookup, tz] = await Promise.all([listWorkouts(u.id, { limit: 1000 }), getSettings(u.id), muscleLookup(u.id), userTz(u.id)]);
-  const now = Date.now();
+  const [list, s, lookup, tz] = await Promise.all([listWorkouts(u.id, { limit: 5000 }), getSettings(u.id), muscleLookup(u.id), userTz(u.id)]);
+  const now = new Date();
   const muscles = Object.fromEntries((Object.keys(PERIODS) as Period[]).map((p) => {
-    const days = PERIODS[p]; const ws = days ? list.filter((w) => now - w.startedAt.getTime() <= days * 864e5) : list;
+    const from = periodStart(p, tz, now); const ws = from ? list.filter((w) => +w.startedAt >= +from) : list;
     return [p, { workouts: ws.length, muscles: muscleBalance(ws, (id) => lookup.get(id)) }];
   })) as MuscleData;
   const view = sp.view === "calendar" ? "calendar" : "list";
@@ -39,7 +39,7 @@ export default async function HistoryPage({ searchParams }: PageProps<"/history"
       {!list.length && <EmptyState line="Nothing logged yet. Your receipts will print here."><Button asChild size="sm"><Link href="/workout">Start a workout</Link></Button></EmptyState>}
       {list.length > 0 && <MuscleMap data={muscles} unit={s.unit as "kg" | "lb"} />}
       {view === "calendar" ? (() => {
-        const cal = buildCalendar(list.map((w) => ({ startedAt: w.startedAt, volume: workoutVolume(w.exercises) })), tz);
+        const cal = buildCalendar(list.map((w) => ({ startedAt: w.startedAt, volume: workoutVolume(w.exercises), sets: workoutSetCount(w.exercises) })), tz);
         const cards: Record<string, ReactNode[]> = {};
         for (const w of [...list].reverse()) (cards[localDateKey(w.startedAt, tz)] ??= []).push(<WorkoutCard key={w.id} w={w} unit={s.unit as "kg" | "lb"} tz={tz} />);
         return <HistoryCalendar cal={cal} cards={cards} initialDay={typeof sp.day === "string" ? sp.day : undefined} />;

@@ -65,7 +65,7 @@ export function HistoryCalendar({ cal, cards, initialDay }: { cal: TrainingCalen
           })}
         </div>
         <div className="mt-2 flex items-center justify-end gap-1.5 font-mono text-[10px] text-muted-foreground" aria-hidden>
-          Less {([1, 2, 3] as const).map((l) => <span key={l} className={`rounded-full bg-foreground ${DOT[l]}`} />)} More volume
+          Less {([1, 2, 3] as const).map((l) => <span key={l} className={`rounded-full bg-foreground ${DOT[l]}`} />)} More sets
         </div>
       </div>
       <div>
